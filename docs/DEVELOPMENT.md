@@ -57,6 +57,7 @@ oversight/
   rules/library.yaml   Medicaid obligation rule library (42 CFR 438 + common administrative vendor reporting)
   library.py           load and match rule templates
   extract.py           Step 1: rule-based extractor behind an `Extractor` interface
+  web/                 hosted demo: Flask app, per-visitor sandboxes, plain-language pages
   ai_extract.py        Step 1 (AI): Claude reads free-form contracts; quotes checked, citations from library only
   schedule.py          Step 2: build the deliverable register and work out each deliverable's status
   checks.py            Step 3: pre-payment checks driven by agency policy
@@ -88,7 +89,7 @@ Two fictional contracts: an enrollment broker (administrative) and a managed car
 - [x] Verify every federal citation against the official eCFR text (rule library v0.2)
 - [ ] Expand the rule library from public managed care reporting requirements and add a source link per entry
 - [ ] Import submissions and invoices from CSV/Excel (how most teams work today)
-- [ ] Simple web UI for reviewers (approve terms, accept submissions, decide payments)
+- [x] Web app for reviewers (approve terms, accept submissions, run checks, decide payments, verify the log), with a private sandbox per visitor (`oversight/web/`, `docs/DEPLOY.md`)
 - [ ] Publish the demo and templates openly (choose a license)
 
 Later phases: expert review of the data model and rules (Phase 2), a controlled pilot on one workflow (Phase 3),

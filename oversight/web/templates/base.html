@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{% endblock %}Medicaid Contract Oversight: try it</title>
+<meta name="description" content="Try a working prototype that checks what a vendor delivered and billed against its contract before payment. Fictional sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="{{ url_for('home') }}">Medicaid Contract Oversight Toolkit<small>Try it yourself: fictional sample data</small></a>
+{% set ep = request.endpoint %}
+<nav class="main" aria-label="Main">
+<a href="{{ url_for('home') }}" class="{{ 'on' if ep=='home' }}">Start</a>
+<a href="{{ url_for('requirements') }}" class="{{ 'on' if ep=='requirements' }}">1. Requirements</a>
+<a href="{{ url_for('reports') }}" class="{{ 'on' if ep=='reports' }}">2. Reports</a>
+<a href="{{ url_for('invoices') }}" class="{{ 'on' if ep in ('invoices','invoice','new_invoice') }}">3. Invoices</a>
+<a href="{{ url_for('activity') }}" class="{{ 'on' if ep=='activity' }}">4. Activity log</a>
+<a href="{{ url_for('dashboard') }}" target="_blank" rel="noopener">Dashboard ↗</a>
+</nav>
+</div></header>
+<div class="banner"><div class="wrap">
+<span>You are working in your own private copy of fictional sample data. Today's date in the demo is <b>{{ AS_OF.strftime('%B %-d, %Y') }}</b>.</span>
+<form class="role" method="post" action="{{ url_for('set_role') }}">
+<label for="role" style="margin:0">Acting as</label>
+<select id="role" name="role" onchange="this.form.submit()">
+{% for k, r in ROLES.items() %}<option value="{{ k }}" {{ 'selected' if session.role==k }}>{{ r[1] }}</option>{% endfor %}
+</select><noscript><button class="btn small">Switch</button></noscript>
+</form>
+<form class="reset" method="post" action="{{ url_for('reset') }}"><button class="btn small" onclick="return confirm('Start over with fresh sample data?')">Start over</button></form>
+</div></div>
+<main><div class="wrap">
+{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}" role="status">{{ msg }}</div>{% endfor %}
+{% block body %}{% endblock %}
+</div></main>
+<footer><div class="wrap">Independent prototype, not affiliated with or endorsed by any government agency. All agencies, vendors, contracts and amounts are fictional. Your copy of the data is deleted after 24 hours. <a href="https://jervisko.github.io/medicaid-contract-oversight-toolkit/">Project homepage</a></div></footer>
+</body></html>

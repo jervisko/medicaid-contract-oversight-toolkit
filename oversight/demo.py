@@ -19,18 +19,9 @@ def _term_for(store: Store, contract_id: str, library_id: str):
     return next(t for t in store.list("term", contract_id) if t.library_id == library_id)
 
 
-def run_demo(out_dir: str | Path, scenario_path: str | Path = SAMPLE_DIR / "scenario.json",
-             policy: Policy | None = None, log=print) -> dict:
-    out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    db = out / "oversight.db"
-    db.unlink(missing_ok=True)
-    scenario_path = Path(scenario_path)
-    sc = json.loads(scenario_path.read_text())
-    base = scenario_path.parent
-
-    store = Store(str(db))
-    svc = OversightService(store, policy)
+def load_scenario(store: Store, svc: OversightService, sc: dict, base: Path, log=print) -> None:
+    """Load a scenario (contracts, term reviews and a timeline of events) through the service layer,
+    so every step is role-checked and recorded in the audit trail."""
     analyst, approver = (User(**sc["users"][k]) for k in ("analyst", "approver"))
     library = RuleLibrary.load()
     extractor = RuleBasedExtractor(library)
@@ -77,6 +68,22 @@ def run_demo(out_dir: str | Path, scenario_path: str | Path = SAMPLE_DIR / "scen
         elif kind == "decide":
             d = svc.decide_payment(approver, ev["invoice"], ev["decision"], ev.get("reason", ""))
             log(f"        -> decision: {d.decision}{' (OVERRIDE)' if d.override else ''} by {d.decided_by}")
+
+
+def run_demo(out_dir: str | Path, scenario_path: str | Path = SAMPLE_DIR / "scenario.json",
+             policy: Policy | None = None, log=print) -> dict:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    db = out / "oversight.db"
+    db.unlink(missing_ok=True)
+    scenario_path = Path(scenario_path)
+    sc = json.loads(scenario_path.read_text())
+    base = scenario_path.parent
+
+    store = Store(str(db))
+    svc = OversightService(store, policy)
+    analyst, approver = (User(**sc["users"][k]) for k in ("analyst", "approver"))
+    load_scenario(store, svc, sc, base, log)
 
     # Role-based access: an analyst cannot release payment
     try:

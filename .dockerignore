@@ -1,0 +1,14 @@
+.git
+.venv
+venv
+**/__pycache__
+*.db
+*.sqlite*
+.env*
+demo_output
+showcase
+tests
+docs
+index.html
+dashboard.html
+og-image.png

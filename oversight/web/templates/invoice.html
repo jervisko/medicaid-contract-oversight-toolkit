@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block title %}Invoice {{ inv.invoice_number }} · {% endblock %}{% block body %}
+<p class="small"><a href="{{ url_for('invoices') }}">← All invoices</a></p>
+<h1>Invoice {{ inv.invoice_number }}</h1>
+<p class="lead" style="margin-bottom:8px">{{ c.vendor }} · {{ period_label(inv.period_start, inv.period_end) }} · received {{ inv.received_on.strftime('%b %-d, %Y') }}</p>
+<div class="grid">
+<div class="card"><h3>What was billed</h3>
+<div class="scroll"><table><thead><tr><th>Service</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Contract price</th><th class="num">Amount</th></tr></thead><tbody>
+{% for l in inv.lines %}{% set cp = c.rates.get(l.service_code) %}<tr><td>{{ l.service_code }}</td><td class="num">{{ '{:,.0f}'.format(l.quantity) if l.quantity % 1 == 0 else l.quantity }}</td><td class="num" {% if cp is not none and (cp - l.unit_rate)|abs > 0.005 %}style="color:var(--red);font-weight:700"{% endif %}>{{ l.unit_rate|money }}</td><td class="num">{{ cp|money if cp is not none else 'not in contract' }}</td><td class="num">{{ l.amount|money }}</td></tr>{% endfor %}
+<tr><td colspan="4"><b>Total</b></td><td class="num"><b>{{ inv.total|money }}</b></td></tr></tbody></table></div></div>
+
+<div class="card" id="result"><h3>Pre-payment checks</h3>
+{% if last %}
+<p style="margin:6px 0 10px"><span class="stamp {{ last.outcome }}">{{ {'HOLD':'STOPPED','REVIEW':'LOOK FIRST','CLEAR':'PASSED'}[last.outcome] }}</span> <span class="muted small">{{ OUTCOME_TXT[last.outcome] }} · check {{ runs|length }}</span></p>
+{% for f in last.findings %}<div class="finding"><span class="sev {{ f.severity }}">{{ 'Blocks payment' if f.severity=='error' else 'Warning' }}</span><div><b>{{ PLAIN.get(f.check_id, f.check_id) }}</b><div class="small muted">{{ f.message }}</div></div></div>
+{% else %}<p class="small">No problems found: the invoice matches the contract and every required report is in and accepted.</p>{% endfor %}
+{% else %}<p class="small">These checks have not been run yet.</p>{% endif %}
+<form method="post" action="{{ url_for('check', invoice_id=inv.invoice_id) }}" class="row"><button class="btn {{ '' if last else 'primary' }}">{{ 'Run the checks again' if last else 'Run the checks' }}</button><span class="small muted">Analyst or Approver.</span></form>
+</div></div>
+
+<div class="card" id="decide"><h3>Payment decision</h3>
+{% if decisions %}<p class="small" style="margin:4px 0 10px">Current decision: <span class="pill {{ decisions[-1].decision }}">{{ DECISION_TXT[decisions[-1].decision] }}</span> by {{ decisions[-1].decided_by }}{% if decisions[-1].reason %}: “{{ decisions[-1].reason }}”{% endif %}</p>{% endif %}
+{% if last %}
+<form method="post" action="{{ url_for('decide', invoice_id=inv.invoice_id) }}">
+<label for="reason">Reason {% if last.outcome == 'HOLD' %}(required to pay despite the problems: at least 20 characters){% elif last.outcome == 'REVIEW' %}(required to approve: say what you looked at){% else %}(optional){% endif %}</label>
+<textarea id="reason" name="reason" maxlength="500"></textarea>
+<div class="row"><button class="btn good" name="decision" value="approve">Approve payment</button><button class="btn" name="decision" value="hold">Put on hold</button><button class="btn bad" name="decision" value="reject">Reject</button><span class="small muted">Needs the Approver role.</span></div>
+</form>
+{% else %}<p class="small muted">Run the checks first; a decision is always based on the latest check.</p>{% endif %}
+</div>
+
+<h2>History</h2>
+<div class="scroll"><table><thead><tr><th>When</th><th>Who</th><th>What happened</th></tr></thead><tbody>
+{% for e in history %}<tr><td class="small">{{ e.ts.replace('T',' ')[:16] }} UTC</td><td>{{ e.actor }}</td><td>{{ ACTION_TEXT.get(e.action, e.action) }}{% if e.details.outcome %}: {{ OUTCOME_TXT.get(e.details.outcome, e.details.outcome) }}{% endif %}{% if e.details.reason %} <span class="muted">“{{ e.details.reason }}”</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

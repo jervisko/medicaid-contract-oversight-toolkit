@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Invoices · {% endblock %}{% block body %}
+<h1>3. Invoices and payment</h1>
+<p class="lead">Before any invoice is paid, the software checks it against the contract and the reports. It recommends; an Approver decides, and has to write a reason to pay an invoice that has problems.</p>
+<p><a class="btn primary" href="{{ url_for('new_invoice') }}">Send in a new invoice</a></p>
+<div class="scroll"><table><thead><tr><th>Invoice</th><th>Vendor</th><th>Period</th><th class="num">Amount</th><th>Checks</th><th>Decision</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('invoice', invoice_id=r.inv.invoice_id) }}"><b>{{ r.inv.invoice_number }}</b></a>{% if r.inv.invoice_id.endswith('-R') %} <span class="small muted">(sent twice)</span>{% endif %}</td><td>{{ r.c.vendor }}</td><td>{{ period_label(r.inv.period_start, r.inv.period_end) }}</td><td class="num">{{ r.inv.total|money }}</td>
+<td>{% if r.run %}<span class="pill {{ r.run.outcome }}">{{ OUTCOME_TXT[r.run.outcome] }}</span>{% else %}<span class="pill proposed">Not checked yet</span>{% endif %}</td>
+<td>{% if r.decision %}<span class="pill {{ r.decision }}">{{ DECISION_TXT[r.decision] }}</span>{% else %}<a class="btn small primary" href="{{ url_for('invoice', invoice_id=r.inv.invoice_id) }}">Open</a>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

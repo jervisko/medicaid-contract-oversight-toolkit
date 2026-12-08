@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Activity log · {% endblock %}{% block body %}
+<h1>4. Activity log</h1>
+<p class="lead">Every action is recorded: who did it, in which role, when, and why. Each entry is sealed with a code that depends on all the entries before it, so if anyone edits or deletes a past entry, the check below fails. The database itself also refuses edits and deletions.</p>
+{% if verified %}<div class="flash {{ 'ok' if verified.ok else 'error' }}">{% if verified.ok %}Verified: all {{ verified.n }} entries are intact and in their original order.{% else %}Warning: the log was altered at entry {{ verified.bad }}.{% endif %}</div>{% endif %}
+<form method="post" action="{{ url_for('verify') }}"><button class="btn primary">Check the log has not been altered</button></form>
+<h2>{{ entries|length }} entries, newest first</h2>
+<div class="scroll"><table><thead><tr><th>#</th><th>When</th><th>Who</th><th>What happened</th><th>Item</th></tr></thead><tbody>
+{% for e in entries %}<tr {% if e.action == 'permission_denied' %}style="background:var(--redbg)"{% endif %}><td class="small muted">{{ e.seq }}</td><td class="small">{{ e.ts.replace('T',' ')[:16] }}</td><td>{{ e.actor }} <span class="small muted">({{ e.role }})</span></td><td>{{ ACTION_TEXT.get(e.action, e.action) }}{% if e.details.reason %} <span class="small muted">“{{ e.details.reason }}”</span>{% endif %}</td><td class="small">{{ e.entity_id }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

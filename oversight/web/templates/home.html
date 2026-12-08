@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<h1>See how the checks work, step by step</h1>
+<p class="lead">This prototype links what a vendor <b>promised</b> in its contract, what it <b>delivered</b>, and what it <b>billed</b>, and checks them before a state agency pays. The software flags problems; people make every decision. Try the six tasks below. Nothing you do here affects anyone else.</p>
+<p class="small muted" style="margin-bottom:4px">{{ done }} of {{ tasks|length }} tasks done</p>
+<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="{{ tasks|length }}" aria-valuenow="{{ done }}"><i style="width:{{ (100*done/tasks|length)|round }}%"></i></div>
+<div class="grid">
+{% for title, text, href, ok in tasks %}
+<div class="card task {{ 'done' if ok }}"><div class="n">{{ '✓' if ok else loop.index }}</div><div>
+<h3>{{ title }}</h3><p class="small">{{ text }}</p><a class="btn small {{ '' if ok else 'primary' }}" href="{{ href }}">{{ 'Look again' if ok else 'Go' }}</a></div></div>
+{% endfor %}
+</div>
+<h2>Who is who</h2>
+<div class="grid">
+{% for k, r in ROLES.items() %}<div class="card"><h3>{{ r[1] }}{% if session.role==k %} <span class="pill">you</span>{% endif %}</h3><p class="small" style="margin:0">{{ r[2]|capitalize }}.</p></div>{% endfor %}
+</div>
+<p class="small muted">Change your role at any time with "Acting as" at the top of the page. Each role can only do its own part, the way it would work in an agency.</p>
+{% endblock %}

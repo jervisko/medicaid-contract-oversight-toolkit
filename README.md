@@ -28,12 +28,13 @@ The toolkit links three records most agencies keep in separate places: the **con
 - Contract reading for consistently formatted contracts
 - AI-assisted reading of free-form contracts (.txt or .pdf) with Claude: every proposed requirement quotes its source sentence, citations come only from the verified rule library, and a person approves everything (built and tested with simulated answers; not yet run on real contracts)
 - Approval workflow and deliverable schedule
+- A "try it yourself" web app: anyone can click through the whole workflow on their own private copy of the sample data (see `docs/DEPLOY.md` to put it online)
 - Automated pre-payment checks, configurable per agency
 - Tamper-evident activity log with verification
 - Leadership dashboard and spreadsheet exports
 - Rule library of reusable Medicaid contract obligation templates
 
-**Not yet:** testing the AI-assisted reader on real public contracts, importing an agency's existing spreadsheets, a web screen for reviewers, and use with real agency data or a live pilot.
+**Not yet:** testing the AI-assisted reader on real public contracts, importing an agency's existing spreadsheets, and use with real agency data or a live pilot.
 
 ## Repository contents
 
@@ -46,6 +47,7 @@ The toolkit links three records most agencies keep in separate places: the **con
 - `tests/`: automated tests
 - `showcase/`: builds `index.html` and `dashboard.html` from a fresh demo run
 - `docs/DEVELOPMENT.md`: developer notes and module overview
+- `docs/DEPLOY.md`: how to put the web app online; `Dockerfile` and `render.yaml` are the hosting files
 
 ## Running the prototype
 
@@ -65,6 +67,13 @@ python -m pytest                 # runs the automated tests
 python -m oversight verify-audit demo_output/oversight.db   # confirms the activity log is unaltered
 python -m oversight library      # lists the rule library with its citations
 python showcase/build.py         # rebuilds index.html and dashboard.html into showcase/site/
+```
+
+Optional web app, to try the workflow in a browser:
+
+```bash
+pip install -e ".[web]"
+flask --app oversight.web run    # then open http://127.0.0.1:5000
 ```
 
 Optional AI-assisted contract reading (needs an Anthropic API key in `ANTHROPIC_API_KEY`):

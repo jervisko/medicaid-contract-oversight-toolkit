@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}Requirements · {% endblock %}{% block body %}
+<h1>1. Contract requirements</h1>
+<p class="lead">The software reads each contract and lists what the vendor must deliver. Nothing is tracked until a person with the Approver role checks it against the contract and approves it.</p>
+{% if pending %}<h2 id="pending">Waiting for your approval</h2>
+{% for t in pending %}{% set tm = library.get(t.library_id) if t.library_id else None %}
+<div class="card todo">
+<h3>{{ t.title }} <span class="pill proposed">Waiting for approval</span></h3>
+<p class="small muted" style="margin:0">{{ t.contract_id }} · {{ FREQ[t.frequency] }}{% if t.frequency not in ('one_time','event_driven') %}, due {{ t.due_offset_days }} days after each period ends{% endif %}{% if t.fixed_due_date %}, due {{ t.fixed_due_date.strftime('%B %-d, %Y') }}{% endif %}{% if t.payment_linked %} · must be accepted before payment{% endif %}</p>
+<p class="small" style="margin:10px 0 2px"><b>Where it comes from in the contract:</b></p>
+<blockquote>{{ t.source_text }}</blockquote>
+{% if t.citation %}<p class="small" style="margin:4px 0"><b>Federal rule:</b> {{ t.citation }}{% if tm and tm.verified %} <span class="muted">(checked against the official text)</span>{% endif %}</p>{% endif %}
+<p class="small" style="margin:4px 0"><b>Proof required:</b> {{ t.evidence|join(', ') }}</p>
+{% for n in t.extraction_notes %}<p class="small" style="margin:4px 0">⚠ {{ n }}</p>{% endfor %}
+<form method="post" action="{{ url_for('review_term', term_id=t.term_id) }}">
+<label for="owner-{{ loop.index }}">Who on staff will track it? (optional)</label><input type="text" id="owner-{{ loop.index }}" name="owner" placeholder="e.g. Finance Lead" maxlength="60">
+<label for="reason-{{ loop.index }}">Note (optional)</label><input type="text" id="reason-{{ loop.index }}" name="reason" maxlength="300">
+<div class="row"><button class="btn good" name="decision" value="approve">Approve</button><button class="btn bad" name="decision" value="reject">Reject</button>
+<span class="small muted">Needs the Approver role.</span></div>
+</form></div>
+{% endfor %}{% endif %}
+{% for c in contracts %}
+<h2>{{ c.vendor }}</h2>
+<p class="small muted" style="margin-top:-6px">Contract {{ c.contract_id }} · {{ c.contract_type.replace('_',' ') }} · {{ c.start_date.strftime('%b %-d, %Y') }} to {{ c.end_date.strftime('%b %-d, %Y') }}{% if c.max_value %} · maximum {{ c.max_value|money }}{% endif %} · prices: {% for code, r in c.rates.items() %}{{ code }} {{ r|money }}{{ ', ' if not loop.last }}{% endfor %}</p>
+<div class="scroll"><table><thead><tr><th>Requirement</th><th>How often</th><th>Tied to payment</th><th>Tracked by</th><th>Status</th></tr></thead><tbody>
+{% for t in terms[c.contract_id] %}<tr><td>{{ t.title }}{% if t.citation %}<div class="small muted">{{ t.citation }}</div>{% endif %}</td><td>{{ FREQ[t.frequency] }}</td><td>{{ 'Yes' if t.payment_linked else 'No' }}</td><td>{{ t.owner or '—' }}</td><td><span class="pill {{ t.status }}">{{ {'approved':'Approved','rejected':'Rejected','proposed':'Waiting'}[t.status] }}</span></td></tr>{% endfor %}
+</tbody></table></div>
+{% endfor %}
+{% endblock %}

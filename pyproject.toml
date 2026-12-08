@@ -8,12 +8,14 @@ dependencies = ["PyYAML>=6.0"]
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 ai = ["anthropic>=2.18", "pypdf>=4"]
+web = ["flask>=3", "gunicorn>=22"]
 
 [tool.setuptools]
-packages = ["oversight"]
+packages = ["oversight", "oversight.web"]
 
 [tool.setuptools.package-data]
 oversight = ["rules/*.yaml"]
+"oversight.web" = ["templates/*.html", "static/*.css"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

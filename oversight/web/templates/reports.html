@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% block title %}Reports · {% endblock %}{% block body %}
+<h1>2. Reports from vendors</h1>
+<p class="lead">Every approved requirement becomes a calendar of reports. Analysts log each report when it arrives; Approvers check it and accept it or send it back. Reports tied to payment must be accepted before the matching invoice can be paid.</p>
+<h2 id="review">Waiting for review</h2>
+{% for r in waiting %}
+<div class="card todo">
+<h3>{{ r.t.title }}, {{ period_label(r.d.period_start, r.d.period_end) }}</h3>
+<p class="small muted" style="margin:0">{{ r.c.vendor }} · due {{ r.d.due_date.strftime('%b %-d, %Y') }} · received {{ r.sub.submitted_on.strftime('%b %-d, %Y') }}{% if r.sub.submitted_on > r.d.due_date %} <b>({{ (r.sub.submitted_on - r.d.due_date).days }} day{{ 's' if (r.sub.submitted_on - r.d.due_date).days != 1 }} late)</b>{% endif %}{% if r.t.payment_linked %} · must be accepted before payment{% endif %}</p>
+<p class="small" style="margin:10px 0 4px"><b>Files required:</b> {{ r.t.evidence|join(', ') }}</p>
+<p class="small" style="margin:0 0 4px"><b>Files received:</b> {% for f in r.sub.files %}{{ f.filename }} ({{ f.evidence_type }}){{ ', ' if not loop.last }}{% else %}none{% endfor %}</p>
+{% set missing_ev = r.t.evidence|reject('in', r.sub.files|map(attribute='evidence_type')|list)|list %}
+{% if missing_ev %}<p class="small" style="margin:0;color:var(--red)">⚠ Missing: {{ missing_ev|join(', ') }}</p>{% endif %}
+{% if r.t.certification_required %}<p class="small" style="margin:0">Executive sign-off (certification): <b>{{ 'attached' if r.sub.certified else 'missing' }}</b></p>{% endif %}
+<form method="post" action="{{ url_for('review_report', submission_id=r.sub.submission_id) }}">
+<label for="notes-{{ loop.index }}">Note (required if sending it back)</label><input type="text" id="notes-{{ loop.index }}" name="notes" maxlength="300">
+<div class="row"><button class="btn good" name="decision" value="accept">Accept</button><button class="btn bad" name="decision" value="reject">Send back</button><span class="small muted">Needs the Approver role.</span></div>
+</form></div>
+{% else %}<p class="muted">Nothing is waiting for review.</p>{% endfor %}
+
+<h2>Overdue or sent back</h2>
+{% for r in missing %}
+<div class="card">
+<h3>{{ r.t.title }}, {{ period_label(r.d.period_start, r.d.period_end) }} <span class="pill {{ r.status }}">{{ STATUS_TXT[r.status] }}</span></h3>
+<p class="small muted" style="margin:0">{{ r.c.vendor }} · was due {{ r.d.due_date.strftime('%b %-d, %Y') }}{% if not r.t.payment_linked %} · not tied to payment, so it is flagged but does not stop payments{% endif %}</p>
+<details style="margin-top:8px"><summary class="small" style="cursor:pointer;font-weight:700">The vendor has sent it in: log it</summary>
+<form method="post" action="{{ url_for('log_report') }}">
+<input type="hidden" name="deliverable_id" value="{{ r.d.deliverable_id }}">
+<p class="small" style="margin:8px 0 0">Which files came with it?</p>
+{% for ev in r.t.evidence %}<label class="check"><input type="checkbox" name="ev_{{ ev }}" checked> {{ ev|capitalize }}</label>{% endfor %}
+{% if r.t.certification_required %}<label class="check"><input type="checkbox" name="certified" checked> Signed off (certified) by the vendor's executive</label>{% endif %}
+<div class="row"><button class="btn primary">Log report</button><span class="small muted">Needs the Analyst role.</span></div>
+</form></details></div>
+{% else %}<p class="muted">Nothing is overdue.</p>{% endfor %}
+
+<h2>All reports due so far</h2>
+<div class="scroll"><table><thead><tr><th>Report</th><th>Vendor</th><th>Period</th><th>Due</th><th>Status</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.t.title }}</td><td>{{ r.c.vendor }}</td><td>{{ period_label(r.d.period_start, r.d.period_end) }}</td><td>{{ r.d.due_date.strftime('%b %-d, %Y') }}</td><td><span class="pill {{ r.status }}">{{ STATUS_TXT[r.status] }}</span></td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

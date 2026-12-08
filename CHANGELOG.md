@@ -13,8 +13,16 @@ All notable changes to the Medicaid Contract Oversight Toolkit. All data in the 
   on to the reviewer. Long contracts are split into parts; PDF contracts are read with pypdf.
   Optional install: `pip install -e ".[ai]"`.
 
+- **"Try it yourself" web app** (`oversight/web/`): visitors switch between Analyst, Approver and
+  Viewer roles and complete six guided tasks on a private copy of the sample data (approve a
+  requirement, accept a vendor report, check and decide invoice 1004, send in a wrong-price invoice,
+  attempt a payment approval without permission, verify the activity log). Every action goes through
+  the same service layer, rules and audit trail as the command-line toolkit. Hosting files:
+  `Dockerfile`, `render.yaml`; guide: `docs/DEPLOY.md`.
+
 ### Known limitations
-- Tested with simulated model answers only; not yet run on real contracts.
+- AI-assisted reading: tested with simulated model answers only; not yet run on real contracts.
+- Web app: not yet deployed to a public address; visitor data is fictional and kept for 24 hours.
 
 ## v0.2.0 (2026-12-08)
 

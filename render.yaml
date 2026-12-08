@@ -1,0 +1,13 @@
+# Render Blueprint for the hosted demo (free plan). In Render: New > Blueprint > pick this repository.
+services:
+  - type: web
+    name: medicaid-oversight-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SECURE_COOKIES
+        value: "1"
