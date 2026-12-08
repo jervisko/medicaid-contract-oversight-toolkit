@@ -1,0 +1,186 @@
+# Medicaid Contract Oversight Rule Library — v0.1 (Phase 1 draft)
+#
+# Each entry is a reusable obligation template. The extractor matches contract language
+# against `keywords` and pre-fills the proposed term; staff then approve or edit it.
+#
+# IMPORTANT: Citations are drafting aids, not legal advice. Verify each against the current
+# eCFR (ecfr.gov, 42 CFR Part 438) and your state contract before relying on them. Federal
+# rules mostly say WHAT must be reported; frequency and due dates are usually set by the
+# state contract, so `default_frequency` / `default_due_offset_days` are starting points only.
+
+version: "0.1.0"
+
+obligations:
+  # ---------------------------------------------------------------- managed care (42 CFR 438)
+  - id: MC-ENC-01
+    title: Encounter data submission
+    applies_to: [managed_care]
+    citation: "42 CFR 438.242(c); 438.604(a)(1); 438.606"
+    keywords: ["encounter data"]
+    default_frequency: monthly
+    default_due_offset_days: 30
+    evidence: [data file, certification]
+    certification_required: true
+    payment_linked: true
+    notes: Data must be certified under 438.606 (CEO, CFO, or delegated signer).
+
+  - id: MC-MLR-01
+    title: Medical loss ratio (MLR) report
+    applies_to: [managed_care]
+    citation: "42 CFR 438.8(k); 438.604(a)(3)"
+    keywords: ["medical loss ratio", "mlr report"]
+    default_frequency: annual
+    default_due_offset_days: 365
+    evidence: [report, certification]
+    certification_required: true
+    payment_linked: false
+    notes: Federal rule requires submission within 12 months of the end of the MLR reporting year.
+
+  - id: MC-NET-01
+    title: Assurance of adequate capacity / network adequacy documentation
+    applies_to: [managed_care]
+    citation: "42 CFR 438.207(b)-(c); 438.604(a)(5); 438.68"
+    keywords: ["network adequacy", "adequate capacity"]
+    default_frequency: annual
+    default_due_offset_days: 30
+    evidence: [report, provider network file]
+    certification_required: true
+    payment_linked: false
+    notes: Due at contracting, at least annually, and on any significant change in operations.
+
+  - id: MC-GA-01
+    title: Grievance and appeal report
+    applies_to: [managed_care]
+    citation: "42 CFR 438.416; 438.66(c)"
+    keywords: ["grievance", "appeal log"]
+    default_frequency: quarterly
+    default_due_offset_days: 30
+    evidence: [report, data file]
+    certification_required: false
+    payment_linked: false
+
+  - id: MC-QA-01
+    title: Quality performance measures and performance improvement projects
+    applies_to: [managed_care]
+    citation: "42 CFR 438.330(c)-(d)"
+    keywords: ["performance measure", "performance improvement project"]
+    default_frequency: annual
+    default_due_offset_days: 180
+    evidence: [report]
+    certification_required: false
+    payment_linked: false
+
+  - id: MC-PI-01
+    title: Annual report of overpayment recoveries
+    applies_to: [managed_care]
+    citation: "42 CFR 438.608(d)(3); 438.604(a)(7)"
+    keywords: ["overpayment"]
+    default_frequency: annual
+    default_due_offset_days: 90
+    evidence: [report, certification]
+    certification_required: true
+    payment_linked: false
+
+  - id: MC-PI-02
+    title: Ownership and control disclosures
+    applies_to: [managed_care]
+    citation: "42 CFR 438.602(c); 438.604(a)(6); 438.608(c)"
+    keywords: ["ownership and control", "disclosure of ownership"]
+    default_frequency: annual
+    default_due_offset_days: 30
+    evidence: [disclosure form]
+    certification_required: true
+    payment_linked: false
+
+  - id: MC-PI-03
+    title: Program integrity compliance program documentation
+    applies_to: [managed_care]
+    citation: "42 CFR 438.608(a)(1)"
+    keywords: ["compliance program", "compliance plan"]
+    default_frequency: annual
+    default_due_offset_days: 30
+    evidence: [plan document]
+    certification_required: false
+    payment_linked: false
+
+  - id: MC-FIN-01
+    title: Audited financial report
+    applies_to: [managed_care]
+    citation: "42 CFR 438.3(m)"
+    keywords: ["audited financial"]
+    default_frequency: annual
+    default_due_offset_days: 180
+    evidence: [audited financial statements]
+    certification_required: false
+    payment_linked: false
+
+  - id: MC-SUB-01
+    title: Subcontractor and delegation oversight report
+    applies_to: [managed_care]
+    citation: "42 CFR 438.230"
+    keywords: ["subcontract", "delegated"]
+    default_frequency: annual
+    default_due_offset_days: 60
+    evidence: [report]
+    certification_required: false
+    payment_linked: false
+
+  # ------------------------------------------- administrative vendors (common state practice)
+  - id: AV-STAT-01
+    title: Periodic status / activity report
+    applies_to: [administrative]
+    citation: null
+    source: Common state contract reporting practice
+    keywords: ["status report", "activity report", "progress report"]
+    default_frequency: monthly
+    default_due_offset_days: 15
+    evidence: [report]
+    certification_required: false
+    payment_linked: true
+
+  - id: AV-SLA-01
+    title: Service level / performance standards report
+    applies_to: [administrative]
+    citation: null
+    source: Common state contract reporting practice
+    keywords: ["performance report", "service level"]
+    default_frequency: quarterly
+    default_due_offset_days: 30
+    evidence: [report]
+    certification_required: false
+    payment_linked: false
+
+  - id: AV-COI-01
+    title: Conflict of interest / independence attestation
+    applies_to: [administrative]
+    citation: "42 CFR 438.810(b) (enrollment brokers)"
+    keywords: ["conflict of interest", "independence"]
+    default_frequency: annual
+    default_due_offset_days: 30
+    evidence: [attestation]
+    certification_required: false
+    payment_linked: true
+
+  - id: AV-SEC-01
+    title: Security assessment (e.g. SOC 2 Type II) report
+    applies_to: [administrative, managed_care]
+    citation: null
+    source: Common state contract reporting practice
+    keywords: ["soc 2", "security assessment"]
+    default_frequency: annual
+    default_due_offset_days: 60
+    evidence: [report]
+    certification_required: false
+    payment_linked: false
+
+  - id: AV-KP-01
+    title: Key personnel change notice
+    applies_to: [administrative, managed_care]
+    citation: null
+    source: Common state contract reporting practice
+    keywords: ["key personnel"]
+    default_frequency: event_driven
+    default_due_offset_days: 0
+    evidence: [notice]
+    certification_required: false
+    payment_linked: false

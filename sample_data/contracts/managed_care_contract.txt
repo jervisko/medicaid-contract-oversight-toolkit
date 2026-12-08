@@ -1,0 +1,23 @@
+SAMPLE MEDICAID MANAGED CARE CONTRACT
+FICTIONAL - FOR DEMONSTRATION AND TESTING ONLY
+
+Contract No.: DEMO-MC-2026-001
+Contract Type: managed_care
+Agency: Sample State Medicaid Agency
+Contractor: Example Health Plan, Inc.
+Term: January 1, 2026 through December 31, 2026
+Maximum Contract Value: $11,000,000.00
+
+ARTICLE 4. REPORTING
+
+4.1 The Contractor shall submit complete encounter data for all services rendered to enrollees within 30 days after the end of each month. Each submission must be certified in accordance with 42 CFR 438.606. Acceptance of certified encounter data is a condition of payment of subsequent capitation.
+
+4.2 The Contractor shall submit a quarterly grievance and appeal report within 30 days after the end of each calendar quarter.
+
+4.3 The Contractor shall submit network adequacy documentation demonstrating adequate capacity no later than January 15, 2026.
+
+4.4 The Contractor shall submit its medical loss ratio report for calendar year 2026 no later than June 30, 2027.
+
+ARTICLE 7. PAYMENT
+
+Rate: CAP-PMPM (Capitation, per member per month) = $450.00 per member month

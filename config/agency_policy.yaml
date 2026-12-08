@@ -1,0 +1,29 @@
+# Agency policy for Step 3 — pre-payment checks.
+# Each agency tunes these to its own policies. Severity per check: error | warning | off.
+#   error   -> payment outcome HOLD (an approver may still override, with a logged reason)
+#   warning -> payment outcome REVIEW (an approver must look before approving)
+#   off     -> check is not run
+
+late_grace_days: 0          # days after the due date before a submission counts as late
+amount_tolerance: 0.01      # dollars allowed for rounding in invoice arithmetic
+
+checks:
+  # Deliverables (promised vs delivered)
+  DEL-MISSING: error            # payment-linked deliverable due, nothing submitted
+  DEL-UNACCEPTED: error         # payment-linked deliverable submitted but not yet accepted
+  DEL-REJECTED: error           # latest submission was rejected by the reviewer
+  DEL-EVIDENCE: error           # required evidence file(s) missing
+  DEL-CERT: error               # required data certification missing (e.g. 42 CFR 438.606)
+  DEL-LATE: warning             # submitted after due date + grace period
+  DEL-UNLINKED-OVERDUE: warning # overdue deliverable that is not tied to payment
+
+  # Invoices (delivered vs billed)
+  INV-MATH: error               # quantity x rate != line amount, or lines != invoice total
+  INV-RATE: error               # billed rate differs from contracted rate
+  INV-UNKNOWN-SERVICE: error    # service code not in the contract
+  INV-PERIOD: error             # service period outside the contract term
+  INV-DUPLICATE: error          # same invoice number, or same period and amount, already billed
+  INV-CEILING: error            # approved payments plus this invoice exceed contract maximum
+
+# For deliverables that are NOT payment-linked, "error" findings are reported as warnings.
+downgrade_unlinked: true

@@ -1,0 +1,28 @@
+SAMPLE ADMINISTRATIVE SERVICES CONTRACT
+FICTIONAL - FOR DEMONSTRATION AND TESTING ONLY
+
+Contract No.: DEMO-EB-2026-001
+Contract Type: administrative
+Agency: Sample State Medicaid Agency
+Contractor: Example Enrollment Services, LLC
+Term: January 1, 2026 through December 31, 2026
+Maximum Contract Value: $600,000.00
+
+SECTION 3. DELIVERABLES
+
+3.1 The Contractor shall submit a monthly enrollment activity report to the Agency within 15 days after the end of each month. The report shall be accompanied by the supporting enrollment data file. Acceptance of this report is a condition of payment for the corresponding month.
+
+3.2 The Contractor shall submit a quarterly call center performance report within 30 days after the end of each calendar quarter.
+
+3.3 The Contractor shall submit a signed conflict of interest attestation no later than January 31, 2026. Acceptance of the attestation is a condition of payment.
+
+3.4 The Contractor shall notify the Agency in writing of any change in key personnel within 10 days of the change.
+
+SECTION 5. COMPENSATION
+
+5.1 The Agency shall pay the Contractor at the following rates:
+
+Rate: ADMIN-FEE (Monthly administrative fee) = $25,000.00 per month
+Rate: ENR-PROC (Enrollment transaction processing) = $2.50 per transaction
+
+5.2 The Contractor will invoice monthly in arrears.

@@ -1,0 +1,18 @@
+[project]
+name = "medicaid-oversight"
+version = "0.1.0"
+description = "State Medicaid contract oversight & data validation toolkit: promised -> delivered -> billed."
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["oversight"]
+
+[tool.setuptools.package-data]
+oversight = ["rules/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

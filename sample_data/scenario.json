@@ -1,0 +1,109 @@
+{
+  "_about": "Fictional Jan-May 2026 timeline used by the demo. Deliverables are referenced by contract + rule library id + period start.",
+  "as_of": "2026-05-31",
+  "users": {
+    "analyst": {"user_id": "analyst.demo", "role": "analyst"},
+    "approver": {"user_id": "approver.demo", "role": "approver"}
+  },
+  "contracts": [
+    "contracts/enrollment_broker_contract.txt",
+    "contracts/managed_care_contract.txt"
+  ],
+  "term_reviews": [
+    {"contract": "DEMO-EB-2026-001", "library_id": "AV-STAT-01", "approve": true, "owner": "Contract Manager A",
+     "edits": {"evidence": ["report", "data file"]}, "reason": "Contract 3.1 also requires the enrollment data file."},
+    {"contract": "DEMO-EB-2026-001", "library_id": "AV-SLA-01", "approve": true, "owner": "Contract Manager A"},
+    {"contract": "DEMO-EB-2026-001", "library_id": "AV-COI-01", "approve": true, "owner": "Compliance Lead"},
+    {"contract": "DEMO-EB-2026-001", "library_id": "AV-KP-01", "approve": true, "owner": "Contract Manager A"},
+    {"contract": "DEMO-MC-2026-001", "library_id": "MC-ENC-01", "approve": true, "owner": "Encounter Data Lead"},
+    {"contract": "DEMO-MC-2026-001", "library_id": "MC-GA-01", "approve": true, "owner": "Quality Lead"},
+    {"contract": "DEMO-MC-2026-001", "library_id": "MC-NET-01", "approve": true, "owner": "Network Lead"},
+    {"contract": "DEMO-MC-2026-001", "library_id": "MC-MLR-01", "approve": true, "owner": "Finance Lead"}
+  ],
+  "timeline": [
+    {"type": "submission", "id": "S-EB-COI", "contract": "DEMO-EB-2026-001", "library_id": "AV-COI-01", "period_start": "2026-01-01",
+     "submitted_on": "2026-01-20", "files": [["attestation", "coi_attestation_signed.pdf"]]},
+    {"type": "review", "id": "S-EB-COI", "accept": true, "notes": "Signed by CEO."},
+
+    {"type": "submission", "id": "S-EB-STAT-01", "contract": "DEMO-EB-2026-001", "library_id": "AV-STAT-01", "period_start": "2026-01-01",
+     "submitted_on": "2026-02-10", "files": [["report", "activity_2026-01.pdf"], ["data file", "enrollments_2026-01.csv"]]},
+    {"type": "review", "id": "S-EB-STAT-01", "accept": true},
+
+    {"type": "submission", "id": "S-MC-ENC-01", "contract": "DEMO-MC-2026-001", "library_id": "MC-ENC-01", "period_start": "2026-01-01",
+     "submitted_on": "2026-02-27", "files": [["data file", "encounters_2026-01.x12"]], "certified": false},
+
+    {"type": "invoice", "id": "EB-INV-1001", "contract": "DEMO-EB-2026-001", "number": "1001", "period": ["2026-01-01", "2026-01-31"],
+     "received_on": "2026-02-20", "total": 35000.00,
+     "lines": [["ADMIN-FEE", 1, 25000.00, 25000.00], ["ENR-PROC", 4000, 2.50, 10000.00]]},
+    {"type": "check", "invoice": "EB-INV-1001"},
+    {"type": "decide", "invoice": "EB-INV-1001", "decision": "approve"},
+
+    {"type": "invoice", "id": "MC-CAP-2026-02", "contract": "DEMO-MC-2026-001", "number": "CAP-2026-02", "period": ["2026-02-01", "2026-02-28"],
+     "received_on": "2026-03-05", "total": 900000.00, "lines": [["CAP-PMPM", 2000, 450.00, 900000.00]]},
+    {"type": "check", "invoice": "MC-CAP-2026-02"},
+    {"type": "decide", "invoice": "MC-CAP-2026-02", "decision": "hold", "reason": "January encounter data not certified."},
+
+    {"type": "submission", "id": "S-MC-ENC-01b", "contract": "DEMO-MC-2026-001", "library_id": "MC-ENC-01", "period_start": "2026-01-01",
+     "submitted_on": "2026-03-10", "files": [["data file", "encounters_2026-01_v2.x12"], ["certification", "cfo_cert_2026-01.pdf"]], "certified": true},
+    {"type": "review", "id": "S-MC-ENC-01b", "accept": true, "notes": "Certified resubmission passes edits."},
+    {"type": "check", "invoice": "MC-CAP-2026-02"},
+    {"type": "decide", "invoice": "MC-CAP-2026-02", "decision": "approve",
+     "reason": "Encounter data now certified. Network adequacy gap escalated separately (not payment-linked)."},
+
+    {"type": "submission", "id": "S-EB-STAT-02", "contract": "DEMO-EB-2026-001", "library_id": "AV-STAT-01", "period_start": "2026-02-01",
+     "submitted_on": "2026-03-18", "files": [["report", "activity_2026-02.pdf"]]},
+
+    {"type": "invoice", "id": "EB-INV-1002", "contract": "DEMO-EB-2026-001", "number": "1002", "period": ["2026-02-01", "2026-02-28"],
+     "received_on": "2026-03-20", "total": 35500.00,
+     "lines": [["ADMIN-FEE", 1, 25000.00, 25000.00], ["ENR-PROC", 4200, 2.50, 10500.00]]},
+    {"type": "check", "invoice": "EB-INV-1002"},
+    {"type": "decide", "invoice": "EB-INV-1002", "decision": "hold", "reason": "February report incomplete (no data file)."},
+
+    {"type": "submission", "id": "S-MC-ENC-02", "contract": "DEMO-MC-2026-001", "library_id": "MC-ENC-01", "period_start": "2026-02-01",
+     "submitted_on": "2026-03-25", "files": [["data file", "encounters_2026-02.x12"], ["certification", "cfo_cert_2026-02.pdf"]], "certified": true},
+    {"type": "review", "id": "S-MC-ENC-02", "accept": true},
+
+    {"type": "invoice", "id": "EB-INV-1002-R", "contract": "DEMO-EB-2026-001", "number": "1002", "period": ["2026-02-01", "2026-02-28"],
+     "received_on": "2026-03-27", "total": 35500.00,
+     "lines": [["ADMIN-FEE", 1, 25000.00, 25000.00], ["ENR-PROC", 4200, 2.50, 10500.00]]},
+    {"type": "check", "invoice": "EB-INV-1002-R"},
+    {"type": "decide", "invoice": "EB-INV-1002-R", "decision": "reject", "reason": "Duplicate of invoice 1002."},
+
+    {"type": "invoice", "id": "MC-CAP-2026-03", "contract": "DEMO-MC-2026-001", "number": "CAP-2026-03", "period": ["2026-03-01", "2026-03-31"],
+     "received_on": "2026-04-05", "total": 904500.00, "lines": [["CAP-PMPM", 2010, 450.00, 904500.00]]},
+    {"type": "check", "invoice": "MC-CAP-2026-03"},
+    {"type": "decide", "invoice": "MC-CAP-2026-03", "decision": "approve",
+     "reason": "Only open item is network adequacy documentation, escalated separately."},
+
+    {"type": "submission", "id": "S-EB-STAT-03", "contract": "DEMO-EB-2026-001", "library_id": "AV-STAT-01", "period_start": "2026-03-01",
+     "submitted_on": "2026-04-12", "files": [["report", "activity_2026-03.pdf"], ["data file", "enrollments_2026-03.csv"]]},
+    {"type": "review", "id": "S-EB-STAT-03", "accept": true},
+
+    {"type": "invoice", "id": "EB-INV-1003", "contract": "DEMO-EB-2026-001", "number": "1003", "period": ["2026-03-01", "2026-03-31"],
+     "received_on": "2026-04-18", "total": 35725.00,
+     "lines": [["ADMIN-FEE", 1, 25000.00, 25000.00], ["ENR-PROC", 3900, 2.75, 10725.00]]},
+    {"type": "check", "invoice": "EB-INV-1003"},
+    {"type": "decide", "invoice": "EB-INV-1003", "decision": "hold", "reason": "Billed rate above contract; corrected invoice requested."},
+
+    {"type": "submission", "id": "S-EB-STAT-02b", "contract": "DEMO-EB-2026-001", "library_id": "AV-STAT-01", "period_start": "2026-02-01",
+     "submitted_on": "2026-04-25", "files": [["report", "activity_2026-02_v2.pdf"], ["data file", "enrollments_2026-02.csv"]]},
+    {"type": "review", "id": "S-EB-STAT-02b", "accept": true, "notes": "Complete resubmission."},
+    {"type": "check", "invoice": "EB-INV-1002"},
+    {"type": "decide", "invoice": "EB-INV-1002", "decision": "approve",
+     "reason": "February report resubmitted complete and accepted 4/25; lateness noted in vendor performance file."},
+
+    {"type": "submission", "id": "S-EB-SLA-Q1", "contract": "DEMO-EB-2026-001", "library_id": "AV-SLA-01", "period_start": "2026-01-01",
+     "submitted_on": "2026-04-28", "files": [["report", "call_center_q1.pdf"]]},
+    {"type": "review", "id": "S-EB-SLA-Q1", "accept": true},
+
+    {"type": "submission", "id": "S-EB-STAT-04", "contract": "DEMO-EB-2026-001", "library_id": "AV-STAT-01", "period_start": "2026-04-01",
+     "submitted_on": "2026-05-16", "files": [["report", "activity_2026-04.pdf"], ["data file", "enrollments_2026-04.csv"]]},
+    {"type": "review", "id": "S-EB-STAT-04", "accept": true},
+
+    {"type": "invoice", "id": "EB-INV-1004", "contract": "DEMO-EB-2026-001", "number": "1004", "period": ["2026-04-01", "2026-04-30"],
+     "received_on": "2026-05-20", "total": 35250.00,
+     "lines": [["ADMIN-FEE", 1, 25000.00, 25000.00], ["ENR-PROC", 4100, 2.50, 10250.00]]},
+    {"type": "check", "invoice": "EB-INV-1004"},
+    {"type": "decide", "invoice": "EB-INV-1004", "decision": "approve", "reason": "Report one day late; within tolerance, noted."}
+  ]
+}
