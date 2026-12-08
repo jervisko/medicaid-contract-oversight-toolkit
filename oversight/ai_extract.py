@@ -26,13 +26,20 @@ from .library import RuleLibrary
 from .models import FREQUENCIES, Contract, ObligationTerm
 
 DEFAULT_MODEL = "claude-opus-5-5"
-# Opus 5.5 reads up to 1M tokens; split only very long contracts (~4 characters per token).
-MAX_CHARS_PER_CALL = 1_500_000
+# Long contracts are read in parts of about 40 pages (~4 characters per token), so that the list of
+# obligations for each part fits comfortably in one answer. A part whose answer is still cut off is
+# split in half and read again, down to MIN_CHARS_PER_CALL.
+MAX_CHARS_PER_CALL = 150_000
+MIN_CHARS_PER_CALL = 15_000
 AI_NOTE = "Proposed by AI from the contract text; check against the quoted source before approving."
 
 
 class AIExtractionError(RuntimeError):
     """The model could not produce a usable answer (refused, cut off, or malformed)."""
+
+
+class AnswerCutOff(AIExtractionError):
+    """The answer hit the length limit; the part should be read in smaller pieces."""
 
 
 SCHEMA = {
@@ -155,11 +162,12 @@ class LLMExtractor:
     """Propose contract terms with Claude. Same interface as RuleBasedExtractor."""
 
     def __init__(self, library: RuleLibrary, client=None, model: str = DEFAULT_MODEL,
-                 effort: str = "high", use_fallbacks: bool = True):
+                 effort: str = "high", use_fallbacks: bool = True, progress=None):
         self.library = library
         self.model = model
         self.effort = effort
         self.use_fallbacks = use_fallbacks
+        self.progress = progress or (lambda msg: None)
         if client is None:
             try:
                 import anthropic
@@ -177,7 +185,7 @@ class LLMExtractor:
         where = f" This is part {part} of {parts} of the contract." if parts > 1 else ""
         request = dict(
             model=self.model,
-            max_tokens=64000,
+            max_tokens=128000,
             system=SYSTEM + "\n\nRule library:\n" + self._library_list(),
             messages=[{"role": "user", "content": f"<contract>\n{text}\n</contract>\n\n"
                                                   f"List the contractor's obligations.{where}"}],
@@ -194,17 +202,32 @@ class LLMExtractor:
         if msg.stop_reason == "refusal":
             raise AIExtractionError("The model declined to read this contract.")
         if msg.stop_reason == "max_tokens":
-            raise AIExtractionError("The answer was cut off; try splitting the contract into smaller files.")
+            raise AnswerCutOff("The answer was cut off at the length limit.")
         raw = "".join(b.text for b in msg.content if getattr(b, "type", None) == "text")
         try:
             return json.loads(raw)
         except json.JSONDecodeError as e:
             raise AIExtractionError(f"The model's answer was not valid JSON: {e}") from e
 
+    def _ask_splitting(self, text: str, part: int, parts: int) -> list[dict]:
+        """Ask about one part; if the answer is cut off, read the part again in two halves."""
+        try:
+            return [self._ask(text, part, parts)]
+        except AnswerCutOff:
+            if len(text) < 2 * MIN_CHARS_PER_CALL:
+                raise AIExtractionError("The answer for one part of the contract was cut off even "
+                                        "after splitting it into small pieces.")
+            self.progress(f"  Part {part} had too many obligations for one answer; reading it in halves...")
+            halves = chunk_text(text, len(text) // 2 + 1)
+            return [a for h in halves for a in self._ask_splitting(h, part, parts)]
+
     # ------------------------------------------------------------------------------
     def extract(self, text: str, source_file: str | None = None) -> ExtractionResult:
         chunks = chunk_text(text)
-        answers = [self._ask(c, i + 1, len(chunks)) for i, c in enumerate(chunks)]
+        answers: list[dict] = []
+        for i, c in enumerate(chunks):
+            self.progress(f"Reading part {i + 1} of {len(chunks)} ({len(c):,} characters)...")
+            answers.extend(self._ask_splitting(c, i + 1, len(chunks)))
         warnings: list[str] = []
         contract = self._contract(answers, source_file, warnings)
         norm_text = _norm(text)

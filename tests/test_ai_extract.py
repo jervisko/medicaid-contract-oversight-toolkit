@@ -113,3 +113,33 @@ def test_long_contracts_are_split_and_duplicates_merged(monkeypatch):
     payloads = [answer([ob()]) if i == 0 else answer([ob()], contract_id="") for i in range(len(parts))]
     r = LLMExtractor(LIB, client=FakeClient(*payloads)).extract(CONTRACT)
     assert len(r.terms) == 1 and r.contract.contract_id == "SP-2027"
+
+
+def test_cut_off_part_is_read_again_in_halves(monkeypatch):
+    import oversight.ai_extract as ai
+    monkeypatch.setattr(ai, "MIN_CHARS_PER_CALL", 50)
+    # first answer is cut off; the two halves then answer normally
+    client = FakeClient(answer([]), answer([ob()]), answer([]), answer([]), answer([]))
+    client.stop_reasons = ["max_tokens"]
+    orig = client._stream
+
+    def stream(**kw):
+        client.stop_reason = client.stop_reasons.pop(0) if client.stop_reasons else "end_turn"
+        return orig(**kw)
+    client.beta.messages.stream = stream
+    progress = []
+    r = LLMExtractor(LIB, client=client, progress=progress.append).extract(CONTRACT)
+    assert len(client.calls) >= 3 and len(r.terms) == 1
+    assert any("halves" in p for p in progress)
+
+
+def test_cut_off_tiny_part_raises():
+    with pytest.raises(AIExtractionError, match="cut off"):
+        LLMExtractor(LIB, client=FakeClient(answer([]), stop_reason="max_tokens")).extract(CONTRACT)
+
+
+def test_cli_out_writes_utf8_file(tmp_path):
+    from oversight.__main__ import main
+    out = tmp_path / "r.json"
+    assert main(["extract", "sample_data/contracts/enrollment_broker_contract.txt", "--out", str(out)]) == 0
+    assert json.loads(out.read_text(encoding="utf-8"))["contract"]["contract_id"] == "DEMO-EB-2026-001"

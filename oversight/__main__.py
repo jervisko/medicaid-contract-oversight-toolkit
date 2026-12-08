@@ -19,6 +19,7 @@ def main(argv=None) -> int:
     e.add_argument("--ai", action="store_true",
                    help="read free-form contract language with Claude (needs the [ai] extra and an API key)")
     e.add_argument("--model", default=None, help="Claude model id for --ai (default: claude-opus-5-5)")
+    e.add_argument("--out", default=None, help="write the results to this file (UTF-8) instead of the screen")
     sub.add_parser("library", help="list the obligation rule library")
     v = sub.add_parser("verify-audit", help="verify the audit-trail hash chain in a database")
     v.add_argument("db")
@@ -31,12 +32,19 @@ def main(argv=None) -> int:
         text = read_contract(a.file)
         if a.ai:
             from .ai_extract import DEFAULT_MODEL, LLMExtractor
-            extractor = LLMExtractor(RuleLibrary.load(), model=a.model or DEFAULT_MODEL)
+            extractor = LLMExtractor(RuleLibrary.load(), model=a.model or DEFAULT_MODEL,
+                                     progress=lambda msg: print(msg, file=sys.stderr, flush=True))
         else:
             extractor = RuleBasedExtractor(RuleLibrary.load())
         r = extractor.extract(text, source_file=a.file)
-        print(json.dumps({"contract": asdict(r.contract), "terms": [asdict(t) for t in r.terms],
-                          "warnings": r.warnings}, indent=2, default=_json_default))
+        result = json.dumps({"contract": asdict(r.contract), "terms": [asdict(t) for t in r.terms],
+                             "warnings": r.warnings}, indent=2, default=_json_default)
+        if a.out:
+            with open(a.out, "w", encoding="utf-8") as fh:
+                fh.write(result + "\n")
+            print(f"Wrote {len(r.terms)} proposed terms to {a.out}", file=sys.stderr)
+        else:
+            print(result)
         return 0
     if a.cmd == "library":
         lib = RuleLibrary.load()
