@@ -124,7 +124,8 @@ pre{background:var(--panel);border:1px solid var(--rule);padding:14px 16px;overf
 <p class="sub-framework" style="margin:-4px 0 10px;font-weight:600;opacity:.75">Prototype of the State Medicaid Contract Oversight &amp; Data Validation Framework</p>
 <p class="lead">A working prototype that checks what a vendor delivered and billed against what its contract requires, before a state agency releases payment. Staff make every final decision; the software flags problems and keeps a tamper-evident record.</p>
 <div class="status"><span><b>Working prototype</b>, version 0.2</span><span>Open source, MIT licence</span><span>Phase 1 of 4: Build</span><span>Results below come from a real run on <b>fictional</b> sample contracts</span></div>
-<div class="cta"><a class="primary" href="#try">Try the checks yourself</a><a href="dashboard.html">Open the live dashboard</a></div>
+<div class="cta"><a class="primary" href="https://medicaid-oversight-demo.onrender.com">Try the full app yourself</a><a href="#try">Quick check on this page</a><a href="dashboard.html">Open the live dashboard</a></div>
+<p class="muted" style="font-size:.85em;margin:10px 0 22px">The app runs on a free server: if nobody has used it for a while, the first page can take up to a minute to load.</p>
 <div class="hero">
 <div class="slab"><div><div class="big" id="kCaught"></div><p id="kCaughtTxt"></p></div>
 <dl id="kMoney"></dl><div class="sm">Fictional demonstration data. No real agency, vendor or payment is shown.</div></div>
@@ -198,8 +199,8 @@ pre{background:var(--panel);border:1px solid var(--rule);padding:14px 16px;overf
 <p>Counts below are read from the code and the demo run that produced this page.</p>
 <div class="facts" id="facts"></div>
 <div class="cols">
-<div><h3>Works now</h3><ul><li>Contract reading for consistently formatted contracts</li><li>AI-assisted reading of free-form contracts (.txt or .pdf): each proposed requirement quotes its source sentence for a person to approve</li><li>Approval workflow and deliverable schedule</li><li>A "try it yourself" web app with Analyst, Approver and Viewer roles, and a private copy of the sample data for each visitor</li><li>13 automated pre-payment checks, configurable per agency</li><li>Tamper-evident activity log with verification</li><li>Interactive leadership dashboard: vendor filter, delivery calendar, vendor scorecard, invoice histories</li><li>Rule library with every federal citation verified against the official eCFR text</li><li>Spreadsheet exports of findings and the activity log</li></ul></div>
-<div><h3>Not yet</h3><ul><li>Testing the AI-assisted contract reader on real public contracts (built; tested so far with simulated answers)</li><li>Importing an agency's existing spreadsheets</li><li>A public address for the new "try it yourself" web app (built and tested; hosting set up next)</li><li>Use with real agency data or a live pilot</li></ul></div>
+<div><h3>Works now</h3><ul><li>Contract reading for consistently formatted contracts</li><li>AI-assisted reading of free-form contracts (.txt or .pdf): each proposed requirement quotes its source sentence for a person to approve</li><li>Approval workflow and deliverable schedule</li><li>A <a href="https://medicaid-oversight-demo.onrender.com">"try it yourself" web app</a> with Analyst, Approver and Viewer roles, and a private copy of the sample data for each visitor</li><li>13 automated pre-payment checks, configurable per agency</li><li>Tamper-evident activity log with verification</li><li>Interactive leadership dashboard: vendor filter, delivery calendar, vendor scorecard, invoice histories</li><li>Rule library with every federal citation verified against the official eCFR text</li><li>Spreadsheet exports of findings and the activity log</li></ul></div>
+<div><h3>Not yet</h3><ul><li>Testing the AI-assisted contract reader on real public contracts (built; tested so far with simulated answers)</li><li>Importing an agency's existing spreadsheets</li><li>Use with real agency data or a live pilot</li></ul></div>
 </div></div></section>
 
 <section class="band" id="library"><div class="wrap">

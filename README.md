@@ -4,6 +4,8 @@
 
 **Live demo:** https://jervisko.github.io/medicaid-contract-oversight-toolkit/
 
+**Try the full app:** https://medicaid-oversight-demo.onrender.com (each visitor gets a private copy of the fictional sample data; the free server can take up to a minute to wake up)
+
 A working prototype that checks what a vendor delivered and billed against what its contract requires, before a state agency releases payment. Staff make every final decision. The software flags problems and keeps a tamper-evident record.
 
 > **Demonstration only.** All agencies, vendors, contracts and amounts in this repository are fictional. This is an independent prototype, not affiliated with or endorsed by any government agency.

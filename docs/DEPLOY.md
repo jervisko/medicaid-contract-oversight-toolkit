@@ -1,5 +1,7 @@
 # Putting the "try it yourself" demo online
 
+Live at https://medicaid-oversight-demo.onrender.com (Render, free plan).
+
 The web app (`oversight/web/`) lets anyone click through the whole workflow on fictional data:
 approve a contract requirement, accept a vendor report, run the pre-payment checks, decide a payment,
 send in a wrong invoice, and verify the activity log. Each visitor gets a private copy of the sample

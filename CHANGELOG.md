@@ -22,7 +22,7 @@ All notable changes to the Medicaid Contract Oversight Toolkit. All data in the 
 
 ### Known limitations
 - AI-assisted reading: tested with simulated model answers only; not yet run on real contracts.
-- Web app: not yet deployed to a public address; visitor data is fictional and kept for 24 hours.
+- Web app: hosted on a free Render instance at https://medicaid-oversight-demo.onrender.com, which sleeps when idle (first load can take up to a minute); visitor data is fictional and kept for 24 hours.
 
 ## v0.2.0 (2026-12-08)
 
