@@ -84,6 +84,14 @@ def test_ai_quote_not_in_contract_is_flagged():
     assert any("could not be found" in w for w in r.warnings)
 
 
+def test_ai_quote_check_ignores_scan_spacing():
+    # Scanned PDFs split words ("seNices", "pro\u00ad\nactiv e"); the model joins them.
+    scanned = "The Contractor shall submit draft materials to increase pro\u00ad\nactiv e selection perce ntage."
+    client = FakeClient(answer([ob(source_quote="submit draft materials to increase pro\u00adactive selection percentage")]))
+    (t,) = LLMExtractor(LIB, client=client).extract(scanned).terms
+    assert not any(n.startswith("Quote not found") for n in t.extraction_notes)
+
+
 def test_ai_unknown_library_id_and_payment_link():
     quote = ("Each month, the Plan will transmit complete encounter data. Submission of encounter data is a\n"
              "condition of payment.")

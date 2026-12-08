@@ -130,6 +130,12 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s.replace("’", "'").replace("“", '"').replace("”", '"')).strip().lower()
 
 
+def _compact(s: str) -> str:
+    """Text for the quote check: scanned PDFs break words with stray spaces and
+    soft hyphens ("pro\u00ad activ e"), so compare without any spacing."""
+    return re.sub(r"[\s\u00ad]+", "", _norm(s))
+
+
 def _date(s: str) -> date | None:
     try:
         return date.fromisoformat(s.strip()) if s and s.strip() else None
@@ -269,7 +275,7 @@ class LLMExtractor:
             self.progress(f"Reading part {i + 1} of {len(chunks)} ({len(c):,} characters)...")
             answers.extend(self._ask_splitting(c, i + 1, len(chunks)))
         contract = self._contract(answers, source_file, warnings)
-        norm_text = _norm(text)
+        norm_text = _compact(text)
         terms, seen = [], set()
         for ans in answers:
             for ob in ans.get("obligations", []):
@@ -316,7 +322,7 @@ class LLMExtractor:
     def _term(self, contract: Contract, ob: dict, n: int, norm_text: str) -> ObligationTerm:
         notes = [AI_NOTE]
         quote = ob.get("source_quote", "").strip()
-        if not quote or _norm(quote) not in norm_text:
+        if not quote or _compact(quote) not in norm_text:
             notes.append("Quote not found word for word in the contract; locate the source clause before approving.")
         tmpl = self.library.get(ob.get("library_id") or "") if ob.get("library_id") else None
         if ob.get("library_id") and tmpl is None:
