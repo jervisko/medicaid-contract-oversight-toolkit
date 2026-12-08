@@ -2,6 +2,20 @@
 
 All notable changes to the Medicaid Contract Oversight Toolkit. All data in the repository is fictional.
 
+## Unreleased
+
+### Added
+- **AI-assisted contract reading** (`oversight/ai_extract.py`, `python -m oversight extract FILE --ai`):
+  Claude reads free-form contract language and proposes requirements in a fixed JSON format.
+  Safeguards: every proposal stays "proposed" until a person approves it; each one must quote its
+  source sentence, and quotes not found in the contract are flagged; citations and evidence lists
+  come only from the verified rule library, never from the model; doubts the model raises are passed
+  on to the reviewer. Long contracts are split into parts; PDF contracts are read with pypdf.
+  Optional install: `pip install -e ".[ai]"`.
+
+### Known limitations
+- Tested with simulated model answers only; not yet run on real contracts.
+
 ## v0.2.0 (2026-12-08)
 
 Phase 1 working prototype.

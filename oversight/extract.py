@@ -28,6 +28,22 @@ WITHIN_DAYS = re.compile(r"within\s+(\d+)\s+(?:calendar\s+|business\s+)?days", r
 RATE_LINE = re.compile(r"^Rate:\s*([A-Z0-9-]+)\s*(?:\([^)]*\))?\s*=\s*\$([\d,]+(?:\.\d+)?)", re.M)
 
 
+def read_contract(path: str) -> str:
+    """Read a contract from a .txt or .pdf file (PDF needs the optional pypdf package)."""
+    if str(path).lower().endswith(".pdf"):
+        try:
+            from pypdf import PdfReader
+        except ImportError as e:
+            raise RuntimeError('Reading PDF contracts needs pypdf: pip install -e ".[ai]"') from e
+        pages = [pg.extract_text() or "" for pg in PdfReader(path).pages]
+        text = "\n\n".join(pages)
+        if not text.strip():
+            raise RuntimeError(f"{path} has no text layer (scanned image?); run OCR first.")
+        return text
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        return fh.read()
+
+
 def parse_date(text: str) -> date:
     return datetime.strptime(text.strip(), "%B %d, %Y").date()
 

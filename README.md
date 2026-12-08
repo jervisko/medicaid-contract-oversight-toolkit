@@ -26,19 +26,20 @@ The toolkit links three records most agencies keep in separate places: the **con
 ## What works today (Phase 1 prototype)
 
 - Contract reading for consistently formatted contracts
+- AI-assisted reading of free-form contracts (.txt or .pdf) with Claude: every proposed requirement quotes its source sentence, citations come only from the verified rule library, and a person approves everything (built and tested with simulated answers; not yet run on real contracts)
 - Approval workflow and deliverable schedule
 - Automated pre-payment checks, configurable per agency
 - Tamper-evident activity log with verification
 - Leadership dashboard and spreadsheet exports
 - Rule library of reusable Medicaid contract obligation templates
 
-**Not yet:** reading free-form real-world contracts (AI-assisted step planned), importing an agency's existing spreadsheets, a web screen for reviewers, and use with real agency data or a live pilot.
+**Not yet:** testing the AI-assisted reader on real public contracts, importing an agency's existing spreadsheets, a web screen for reviewers, and use with real agency data or a live pilot.
 
 ## Repository contents
 
 - `index.html`: project page with the interactive "Try the checks" panel and demo results
 - `dashboard.html`: leadership dashboard generated from the demo run
-- `oversight/`: the Python toolkit (contract reading, scheduling, pre-payment checks, audit trail, dashboard)
+- `oversight/`: the Python toolkit (contract reading, including AI-assisted reading in `ai_extract.py`, scheduling, pre-payment checks, audit trail, dashboard)
 - `oversight/rules/library.yaml`: the Medicaid obligation rule library
 - `config/agency_policy.yaml`: per-agency settings for which checks block payment and which only warn
 - `sample_data/`: fictional sample contracts and the demo scenario
@@ -64,6 +65,13 @@ python -m pytest                 # runs the automated tests
 python -m oversight verify-audit demo_output/oversight.db   # confirms the activity log is unaltered
 python -m oversight library      # lists the rule library with its citations
 python showcase/build.py         # rebuilds index.html and dashboard.html into showcase/site/
+```
+
+Optional AI-assisted contract reading (needs an Anthropic API key in `ANTHROPIC_API_KEY`):
+
+```bash
+pip install -e ".[ai]"
+python -m oversight extract path/to/contract.pdf --ai   # proposes requirements for a person to review
 ```
 
 ## Rule library note

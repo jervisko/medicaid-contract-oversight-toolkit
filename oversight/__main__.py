@@ -4,7 +4,7 @@ import json
 import sys
 from dataclasses import asdict
 
-from .extract import RuleBasedExtractor
+from .extract import RuleBasedExtractor, read_contract
 from .library import RuleLibrary
 from .store import Store, _json_default
 
@@ -14,8 +14,11 @@ def main(argv=None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("demo", help="run the fictional sample scenario end-to-end")
     d.add_argument("--out", default="demo_output")
-    e = sub.add_parser("extract", help="propose obligation terms from a contract text file")
+    e = sub.add_parser("extract", help="propose obligation terms from a contract (.txt or .pdf)")
     e.add_argument("file")
+    e.add_argument("--ai", action="store_true",
+                   help="read free-form contract language with Claude (needs the [ai] extra and an API key)")
+    e.add_argument("--model", default=None, help="Claude model id for --ai (default: claude-opus-5-5)")
     sub.add_parser("library", help="list the obligation rule library")
     v = sub.add_parser("verify-audit", help="verify the audit-trail hash chain in a database")
     v.add_argument("db")
@@ -25,8 +28,13 @@ def main(argv=None) -> int:
         from .demo import run_demo
         return 0 if run_demo(a.out)["audit_ok"] else 1
     if a.cmd == "extract":
-        with open(a.file) as fh:
-            r = RuleBasedExtractor(RuleLibrary.load()).extract(fh.read(), source_file=a.file)
+        text = read_contract(a.file)
+        if a.ai:
+            from .ai_extract import DEFAULT_MODEL, LLMExtractor
+            extractor = LLMExtractor(RuleLibrary.load(), model=a.model or DEFAULT_MODEL)
+        else:
+            extractor = RuleBasedExtractor(RuleLibrary.load())
+        r = extractor.extract(text, source_file=a.file)
         print(json.dumps({"contract": asdict(r.contract), "terms": [asdict(t) for t in r.terms],
                           "warnings": r.warnings}, indent=2, default=_json_default))
         return 0

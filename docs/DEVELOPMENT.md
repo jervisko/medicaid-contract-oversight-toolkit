@@ -57,6 +57,7 @@ oversight/
   rules/library.yaml   Medicaid obligation rule library (42 CFR 438 + common administrative vendor reporting)
   library.py           load and match rule templates
   extract.py           Step 1: rule-based extractor behind an `Extractor` interface
+  ai_extract.py        Step 1 (AI): Claude reads free-form contracts; quotes checked, citations from library only
   schedule.py          Step 2: build the deliverable register and work out each deliverable's status
   checks.py            Step 3: pre-payment checks driven by agency policy
   service.py           role checks, human approvals, audit logging
@@ -82,7 +83,8 @@ Two fictional contracts: an enrollment broker (administrative) and a managed car
 
 - [x] Data model, rule library v0.1, extraction → approval → register → checks → audit → dashboard
 - [x] Configurable agency policy; role-based access; tamper-evident audit log; tests
-- [ ] AI-assisted extractor for free-form contract language (plugs into the `Extractor` interface; output stays `proposed`)
+- [x] AI-assisted extractor for free-form contract language (`ai_extract.py`; plugs into the `Extractor` interface; output stays `proposed`)
+- [ ] Run the AI extractor on real public managed care contracts and measure what it finds against a human read
 - [x] Verify every federal citation against the official eCFR text (rule library v0.2)
 - [ ] Expand the rule library from public managed care reporting requirements and add a source link per entry
 - [ ] Import submissions and invoices from CSV/Excel (how most teams work today)
