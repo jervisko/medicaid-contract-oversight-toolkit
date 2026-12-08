@@ -38,24 +38,37 @@ The toolkit links three records most agencies keep in separate places: the **con
 
 - `index.html`: project page with the interactive "Try the checks" panel and demo results
 - `dashboard.html`: leadership dashboard generated from the demo run
-- *(add your Python source folder, sample data and tests here)*
+- `oversight/`: the Python toolkit (contract reading, scheduling, pre-payment checks, audit trail, dashboard)
+- `oversight/rules/library.yaml`: the Medicaid obligation rule library
+- `config/agency_policy.yaml`: per-agency settings for which checks block payment and which only warn
+- `sample_data/`: fictional sample contracts and the demo scenario
+- `tests/`: automated tests
+- `showcase/`: builds `index.html` and `dashboard.html` from a fresh demo run
+- `docs/DEVELOPMENT.md`: developer notes and module overview
 
 ## Running the prototype
 
-Built with Python and SQLite. No licence costs, and it runs on an ordinary laptop.
+Built with Python and SQLite. No licence costs, and it runs on an ordinary laptop with Python 3.10 or newer.
 
 ```bash
-# Replace with your project's actual commands
+git clone https://github.com/jervisko/medicaid-contract-oversight-toolkit.git
+cd medicaid-contract-oversight-toolkit
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python run_demo.py               # runs the sample scenario and rebuilds the pages
+pip install -e ".[dev]"          # installs the toolkit and its test tools
+```
+
+```bash
+python -m oversight demo         # runs the sample scenario; writes demo_output/dashboard.html
 python -m pytest                 # runs the automated tests
+python -m oversight verify-audit demo_output/oversight.db   # confirms the activity log is unaltered
+python -m oversight library      # lists the rule library with its citations
+python showcase/build.py         # rebuilds index.html and dashboard.html into showcase/site/
 ```
 
 ## Rule library note
 
-Federal citations point to 42 CFR Part 438 (Medicaid managed care). Administrative vendor templates reflect common state contract practice. Citations are drafting aids, not legal advice, and reporting frequencies and due dates are usually set by each state's contract.
+Federal citations point to 42 CFR Part 438 (Medicaid managed care). Each one was checked line by line against the official eCFR text, current as of December 4, 2026. Administrative vendor templates reflect common state contract practice. Citations are drafting aids, not legal advice, and reporting frequencies and due dates are usually set by each state's contract unless the regulation fixes a deadline.
 
 ## Roadmap
 
