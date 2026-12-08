@@ -82,8 +82,10 @@ Optional AI-assisted contract reading (needs an Anthropic API key in `ANTHROPIC_
 
 ```bash
 pip install -e ".[ai]"
-python -m oversight extract path/to/contract.pdf --ai   # proposes requirements for a person to review
+python -m oversight extract path/to/contract.pdf --ai --out results.json   # proposes requirements for a person to review
 ```
+
+Long contracts are read about 40 pages at a time, with a running cost estimate. Each finished part is saved in `.ai_cache/`, so a stopped run resumes without paying again. Add `--parts 2` to read only the first two parts as a cheaper test.
 
 ## Rule library note
 

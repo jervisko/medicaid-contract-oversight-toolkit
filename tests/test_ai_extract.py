@@ -143,3 +143,17 @@ def test_cli_out_writes_utf8_file(tmp_path):
     out = tmp_path / "r.json"
     assert main(["extract", "sample_data/contracts/enrollment_broker_contract.txt", "--out", str(out)]) == 0
     assert json.loads(out.read_text(encoding="utf-8"))["contract"]["contract_id"] == "DEMO-EB-2026-001"
+
+
+def test_saved_answers_are_reused_and_partial_read(tmp_path, monkeypatch):
+    import oversight.ai_extract as ai
+    monkeypatch.setattr(ai, "MAX_CHARS_PER_CALL", 200)
+    n = len(chunk_text(CONTRACT, 200))
+    first = FakeClient(*[answer([ob()]) for _ in range(n)])
+    LLMExtractor(LIB, client=first, cache_dir=tmp_path).extract(CONTRACT)
+    assert len(first.calls) == n
+    again = FakeClient()  # no answers available: every part must come from the saved copies
+    r = LLMExtractor(LIB, client=again, cache_dir=tmp_path).extract(CONTRACT)
+    assert again.calls == [] and len(r.terms) == 1
+    partial = LLMExtractor(LIB, client=FakeClient(answer([ob()])), max_parts=1).extract(CONTRACT)
+    assert any("Partial read" in w for w in partial.warnings)

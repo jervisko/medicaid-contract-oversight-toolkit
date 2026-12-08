@@ -17,8 +17,10 @@ Credentials: the Anthropic SDK's usual sources, e.g. the ANTHROPIC_API_KEY envir
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
+from pathlib import Path
 from datetime import date
 
 from .extract import ExtractionResult
@@ -31,6 +33,9 @@ DEFAULT_MODEL = "claude-opus-5-5"
 # split in half and read again, down to MIN_CHARS_PER_CALL.
 MAX_CHARS_PER_CALL = 150_000
 MIN_CHARS_PER_CALL = 15_000
+# Approximate prices for the default model, US$ per million tokens (input, output), used only to
+# show a running cost estimate while a contract is read.
+PRICE_PER_MTOK = {"claude-opus-5-5": (4.0, 20.0)}
 AI_NOTE = "Proposed by AI from the contract text; check against the quoted source before approving."
 
 
@@ -139,9 +144,10 @@ def _money(s: str) -> float | None:
         return None
 
 
-def chunk_text(text: str, limit: int = MAX_CHARS_PER_CALL) -> list[str]:
+def chunk_text(text: str, limit: int | None = None) -> list[str]:
     """Split on blank lines into pieces no longer than `limit` characters (paragraphs are kept whole
     unless a single paragraph is itself too long)."""
+    limit = limit or MAX_CHARS_PER_CALL
     if len(text) <= limit:
         return [text]
     chunks, cur = [], ""
@@ -162,12 +168,16 @@ class LLMExtractor:
     """Propose contract terms with Claude. Same interface as RuleBasedExtractor."""
 
     def __init__(self, library: RuleLibrary, client=None, model: str = DEFAULT_MODEL,
-                 effort: str = "high", use_fallbacks: bool = True, progress=None):
+                 effort: str = "high", use_fallbacks: bool = True, progress=None,
+                 cache_dir: str | Path | None = None, max_parts: int | None = None):
         self.library = library
         self.model = model
         self.effort = effort
         self.use_fallbacks = use_fallbacks
         self.progress = progress or (lambda msg: None)
+        self.cache_dir = Path(cache_dir) if cache_dir else None  # saved answers, so a stopped run can resume
+        self.max_parts = max_parts  # read only the first N parts (a cheaper partial test)
+        self.spent = 0.0  # estimated US$ for this run (answers loaded from the cache cost nothing)
         if client is None:
             try:
                 import anthropic
@@ -181,7 +191,25 @@ class LLMExtractor:
         return "\n".join(f"- {t.id}: {t.title} (applies to: {', '.join(t.applies_to)})"
                          for t in self.library.templates)
 
+    def _cache_path(self, text: str) -> Path | None:
+        if not self.cache_dir:
+            return None
+        key = hashlib.sha256(json.dumps([self.model, self.effort, SYSTEM, self._library_list(), SCHEMA, text],
+                                        sort_keys=True).encode()).hexdigest()[:32]
+        return self.cache_dir / f"{key}.json"
+
     def _ask(self, text: str, part: int, parts: int) -> dict:
+        cached = self._cache_path(text)
+        if cached and cached.exists():
+            self.progress(f"  Part {part}: using the answer saved from an earlier run (no cost).")
+            return json.loads(cached.read_text(encoding="utf-8"))
+        answer = self._ask_model(text, part, parts)
+        if cached:
+            cached.parent.mkdir(parents=True, exist_ok=True)
+            cached.write_text(json.dumps(answer), encoding="utf-8")
+        return answer
+
+    def _ask_model(self, text: str, part: int, parts: int) -> dict:
         where = f" This is part {part} of {parts} of the contract." if parts > 1 else ""
         request = dict(
             model=self.model,
@@ -199,6 +227,12 @@ class LLMExtractor:
             stream = self.client.messages.stream(**request)
         with stream as s:
             msg = s.get_final_message()
+        usage = getattr(msg, "usage", None)
+        if usage is not None and self.model in PRICE_PER_MTOK:
+            pin, pout = PRICE_PER_MTOK[self.model]
+            cost = (getattr(usage, "input_tokens", 0) or 0) * pin / 1e6 + (getattr(usage, "output_tokens", 0) or 0) * pout / 1e6
+            self.spent += cost
+            self.progress(f"  Part {part}: done, about ${cost:.2f} (run total about ${self.spent:.2f}).")
         if msg.stop_reason == "refusal":
             raise AIExtractionError("The model declined to read this contract.")
         if msg.stop_reason == "max_tokens":
@@ -224,11 +258,16 @@ class LLMExtractor:
     # ------------------------------------------------------------------------------
     def extract(self, text: str, source_file: str | None = None) -> ExtractionResult:
         chunks = chunk_text(text)
+        warnings: list[str] = []
+        if self.max_parts and self.max_parts < len(chunks):
+            warnings.append(f"Partial read: only the first {self.max_parts} of {len(chunks)} parts of the "
+                            "contract were read; obligations in the rest are not listed.")
+            self.progress(f"The contract has {len(chunks)} parts; reading only the first {self.max_parts}.")
+            chunks = chunks[:self.max_parts]
         answers: list[dict] = []
         for i, c in enumerate(chunks):
             self.progress(f"Reading part {i + 1} of {len(chunks)} ({len(c):,} characters)...")
             answers.extend(self._ask_splitting(c, i + 1, len(chunks)))
-        warnings: list[str] = []
         contract = self._contract(answers, source_file, warnings)
         norm_text = _norm(text)
         terms, seen = [], set()

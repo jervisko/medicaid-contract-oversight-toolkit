@@ -19,6 +19,10 @@ def main(argv=None) -> int:
     e.add_argument("--ai", action="store_true",
                    help="read free-form contract language with Claude (needs the [ai] extra and an API key)")
     e.add_argument("--model", default=None, help="Claude model id for --ai (default: claude-opus-5-5)")
+    e.add_argument("--parts", type=int, default=None,
+                   help="with --ai: read only the first N parts (about 40 pages each) for a cheaper test")
+    e.add_argument("--effort", default="high", choices=["low", "medium", "high"],
+                   help="with --ai: how carefully the model reads (lower is cheaper)")
     e.add_argument("--out", default=None, help="write the results to this file (UTF-8) instead of the screen")
     sub.add_parser("library", help="list the obligation rule library")
     v = sub.add_parser("verify-audit", help="verify the audit-trail hash chain in a database")
@@ -32,8 +36,9 @@ def main(argv=None) -> int:
         text = read_contract(a.file)
         if a.ai:
             from .ai_extract import DEFAULT_MODEL, LLMExtractor
-            extractor = LLMExtractor(RuleLibrary.load(), model=a.model or DEFAULT_MODEL,
-                                     progress=lambda msg: print(msg, file=sys.stderr, flush=True))
+            extractor = LLMExtractor(RuleLibrary.load(), model=a.model or DEFAULT_MODEL, effort=a.effort,
+                                     progress=lambda msg: print(msg, file=sys.stderr, flush=True),
+                                     cache_dir=".ai_cache", max_parts=a.parts)
         else:
             extractor = RuleBasedExtractor(RuleLibrary.load())
         r = extractor.extract(text, source_file=a.file)

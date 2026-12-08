@@ -228,3 +228,4 @@ __marimo__/
 *.sqlite3
 demo_output/
 showcase/site/
+.ai_cache/
