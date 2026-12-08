@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medicaid Contract Oversight Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a formal audit report for reviewers, officials and petition readers
+   IDEA an audit report whose ledger is stamped by the software's own checks
+   PICTURE the demo ledger: each sample invoice stamped with what the checks found, plus a live checker
+   COLOUR light only, by request: white ground, ink #101418, one slab of audit yellow #ffd84a behind the key figure, slate rules; red/green only for outcomes
+   TYPE Manrope throughout, 800 for titles and figures
+   LAYOUT title across the top; key figure slab left, ledger right; stacks title, figure, ledger on phones */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#4a5560,#a9b3bd);--rule:light-dark(#dde2e7,#2a323a);--panel:light-dark(#f4f6f8,#171d23);--yel:#ffd84a;--yink:#101418;--red:light-dark(#b42318,#ff8a7a);--redbg:light-dark(#fdecea,#3a1d1a);--amb:light-dark(#8a5a00,#ffcf66);--ambbg:light-dark(#fff4d6,#3a2f14);--grn:light-dark(#11703f,#7fdcaa);--grnbg:light-dark(#e6f6ec,#15301f)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 8px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}.lead{font-size:17px}
+.muted{color:var(--soft);font-size:14px}
+.status{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--soft);font-size:14px;margin-bottom:28px}
+.status b{color:var(--ink)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px;align-items:stretch}
+.slab{background:var(--yel);color:var(--yink);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.slab .big{font-size:clamp(56px,8vw,88px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.slab p{margin:0;font-size:17px;font-weight:600}
+.slab .sm{font-size:14px;font-weight:500}
+.slab dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14px}
+.slab dt{font-weight:700;white-space:nowrap;text-align:right}.slab dd{margin:0}
+.ledger{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;padding:11px 0;border-bottom:1px solid var(--rule);align-items:center}
+.row .who{font-weight:700}.row .det{color:var(--soft);font-size:14px}
+.row .amt{font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .why{grid-column:1/-1;font-size:14px;color:var(--soft);margin-top:-2px}
+.stamp{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;padding:3px 8px;border:2px solid currentColor;border-radius:4px;white-space:nowrap;transform:rotate(-2deg)}
+.HOLD,.reject{color:var(--red);background:var(--redbg)}.REVIEW,.hold{color:var(--amb);background:var(--ambbg)}.CLEAR,.approve{color:var(--grn);background:var(--grnbg)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px;white-space:nowrap}
+.alt{background:var(--panel)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.form{display:grid;gap:14px;background:var(--bg);border:1px solid var(--rule);padding:20px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 14px Manrope,system-ui,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2f6fdf;outline-offset:2px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+input[type=number],select{font:16px Manrope,system-ui,sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:#101418}
+.result{border:1px solid var(--rule);background:var(--bg);padding:20px;align-self:start;position:sticky;top:70px}
+.result .verdict{font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1;margin:6px 0 8px}
+.result ul{margin:12px 0 0;padding:0;list-style:none}
+.result li{padding:9px 0;border-top:1px solid var(--rule);display:flex;gap:10px;align-items:baseline}
+.calc{font-variant-numeric:tabular-nums;font-size:14px;color:var(--soft);margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:20px;border-top:2px solid var(--ink)}
+.step{padding:16px 16px 4px 0}.step+.step{padding-left:16px;border-left:1px solid var(--rule)}
+.step .n{font-size:40px;font-weight:800;line-height:1;margin-bottom:8px}
+.step p{font-size:15px}.step .safe{font-size:14px;color:var(--soft);border-top:1px solid var(--rule);padding-top:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0;border-top:2px solid var(--ink);margin-top:20px}
+.fact{padding:14px 14px 14px 0}.fact .v{font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1}.fact .l{font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:15px}
+th{font-size:13px;color:var(--soft);font-weight:700;border-bottom:2px solid var(--ink)}
+.warn{border-left:4px solid var(--yel);background:var(--panel);padding:10px 14px;font-size:14px;margin-top:12px;max-width:none}
+.frame{border:1px solid var(--rule);margin-top:16px;height:760px;background:#fff}
+.frame iframe{width:100%;height:100%;border:0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:18px}
+.cols ul{margin:0;padding-left:18px}.cols li{margin-bottom:6px}
+a{color:inherit}
+footer{border-top:1px solid var(--rule)}
+@media(max-width:900px){.hero,.tool{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){border-left:0;padding-left:0}.cols{grid-template-columns:minmax(0,1fr)}.result{position:static}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.step+.step{border-left:0;padding-left:0;border-top:1px solid var(--rule)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--soft)}.frame{height:600px}}
+@media(prefers-reduced-motion:reduce){.stamp{transform:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<section class="band"><div class="wrap">
+<h1>Medicaid Contract Oversight Toolkit</h1>
+<p class="sub-framework" style="margin:-4px 0 10px;font-weight:600;opacity:.75">Prototype of the State Medicaid Contract Oversight &amp; Data Validation Framework</p>
+<p class="lead">A working prototype that checks what a vendor delivered and billed against what its contract requires, before a state agency releases payment. Staff make every final decision; the software flags problems and keeps a tamper-evident record.</p>
+<div class="status"><span><b>Working prototype</b>, version 0.1</span><span>Phase 1 of 4: Build</span><span>Results below come from a real run on <b>fictional</b> sample contracts</span></div>
+<div class="hero">
+<div class="slab"><div><div class="big" id="kCaught"></div><p id="kCaughtTxt"></p></div>
+<dl id="kMoney"></dl><div class="sm">Fictional demonstration data. No real agency, vendor or payment is shown.</div></div>
+<div><h3>Demo run: every invoice, what the checks found, what staff decided</h3><div class="ledger" id="ledger"></div></div>
+</div></div></section>
+
+<nav class="scroll" aria-label="Sections"><a href="#try">Try the checks</a><a href="#how">How it works</a><a href="#built">What is built</a><a href="#library">Rule library</a><a href="#dashboard">Demo dashboard</a><a href="#status">Status and plan</a></nav>
+
+<section class="band alt" id="try"><div class="wrap">
+<h2>Try the checks on a sample invoice</h2>
+<p>A fictional enrollment vendor bills a $25,000 monthly fee plus $2.50 per enrollment processed, under a $600,000 contract. Its monthly activity report, with its data file, must be accepted before that month can be paid. Change anything below and the same rules the software uses re-check the invoice.</p>
+<div class="tool">
+<div class="form">
+<div class="presets" id="presets" role="group" aria-label="Example invoices"></div>
+<div class="two">
+<label for="report">Monthly report<select id="report"><option value="ontime">Received on time</option><option value="late">Received late</option><option value="missing">Not received</option></select></label>
+<label for="late">Days late<input id="late" type="number" min="0" step="1"></label>
+</div>
+<div class="two">
+<label class="chk"><input id="file" type="checkbox"> Data file attached</label>
+<label class="chk"><input id="acc" type="checkbox"> Staff accepted the report</label>
+</div>
+<div class="two">
+<label for="qty">Enrollments billed<input id="qty" type="number" min="0" step="1"></label>
+<label for="rate">Price billed per enrollment ($)<input id="rate" type="number" min="0" step="0.01"></label>
+</div>
+<div class="two">
+<label for="total">Invoice total ($)<input id="total" type="number" min="0" step="0.01"></label>
+<label for="paid">Already paid this year ($)<input id="paid" type="number" min="0" step="1000"></label>
+</div>
+<label class="chk"><input id="dup" type="checkbox"> Same invoice number was already submitted</label>
+</div>
+<div class="result" aria-live="polite"><div class="muted">Check result</div><div class="verdict" id="verdict"></div><div id="meaning"></div><ul id="finds"></ul><div class="calc" id="calc"></div></div>
+</div></div></section>
+
+<section class="band" id="how"><div class="wrap">
+<h2>How it works: four steps, each with a safeguard</h2>
+<p>The method links three records most agencies keep in separate places: the contract (what was promised), vendor submissions (what was delivered) and invoices (what was billed).</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Read the contract</h3><p>Pulls out each required report, how often it is due, the proof needed and whether payment depends on it, and matches it to the rule library.</p><p class="safe">Nothing takes effect until a staff approver reviews and approves it.</p></div>
+<div class="step"><div class="n">2</div><h3>Track every deadline</h3><p>Approved requirements become a dated schedule of deliverables, each with a named owner, showing what is received, late or overdue.</p><p class="safe">Role-based access: analysts record, approvers decide.</p></div>
+<div class="step"><div class="n">3</div><h3>Check before payment</h3><p>Each invoice is checked for missing, late or incomplete reports, wrong prices, arithmetic errors, duplicates, dates outside the contract and budget overruns.</p><p class="safe">Each agency sets which checks block payment and which only warn.</p></div>
+<div class="step"><div class="n">4</div><h3>Keep the record</h3><p>Every action is logged and summarised on a leadership dashboard. Each log entry is chained to the one before, so later edits are detectable.</p><p class="safe">Approving a flagged invoice requires a written reason.</p></div>
+</div></div></section>
+
+<section class="band alt" id="built"><div class="wrap">
+<h2>What is built and tested today</h2>
+<p>Counts below are read from the code and the demo run that produced this page.</p>
+<div class="facts" id="facts"></div>
+<div class="cols">
+<div><h3>Works now</h3><ul><li>Contract reading for consistently formatted contracts</li><li>Approval workflow and deliverable schedule</li><li>13 automated pre-payment checks, configurable per agency</li><li>Tamper-evident activity log with verification</li><li>Leadership dashboard and spreadsheet exports</li></ul></div>
+<div><h3>Not yet</h3><ul><li>Reading free-form real-world contracts (AI-assisted step planned)</li><li>Importing an agency's existing spreadsheets</li><li>A web screen for reviewers; actions run from the command line today</li><li>Use with real agency data or a live pilot</li></ul></div>
+<div><h3>Built with</h3><ul><li>Python with SQLite: no licence costs, runs on an ordinary laptop</li><li>Rules and agency policy kept in plain text files staff can read</li><li>Designed to sit beside existing document and finance systems</li></ul></div>
+</div></div></section>
+
+<section class="band" id="library"><div class="wrap">
+<h2>Rule library: reusable Medicaid contract obligations</h2>
+<p>Ready-made obligation templates so an agency does not start from a blank page. Federal citations point to 42 CFR Part 438 (Medicaid managed care); administrative vendor templates reflect common state contract practice.</p>
+<p class="warn">Citations are pending line-by-line verification against the official eCFR text. They are drafting aids, not legal advice; reporting frequencies and due dates are usually set by each state contract.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Obligation</th><th>Applies to</th><th>Basis</th><th>Typical frequency</th><th>Payment depends on it</th></tr></thead><tbody id="lib"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="dashboard"><div class="wrap">
+<h2>The leadership dashboard from the demo run</h2>
+<p>What a contract manager or director would see as of May 31, 2026 in the fictional scenario. <a href="dashboard.html">Open it on its own page</a>.</p>
+<div class="frame"><iframe src="dashboard.html" title="Demo leadership dashboard" loading="lazy"></iframe></div>
+</div></section>
+
+<section class="band" id="status"><div class="wrap">
+<h2>Status and plan</h2>
+<p>Medicaid spending reached $931.7 billion in 2024 (CMS National Health Expenditure data), much of it paid through contracted health plans and vendors that federal rules (42 CFR Part 438) require states to monitor. The aim is an open toolkit any state can adapt, including programs without a large IT budget.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Phase</th><th>When</th><th>What</th><th>Status</th></tr></thead><tbody>
+<tr><td>1. Build</td><td>Dec 2026 – Feb 2027</td><td>Working demo and first rule library, tested on sample records; shared openly</td><td><span class="pill REVIEW">In progress: prototype working</span></td></tr>
+<tr><td>2. Expert review</td><td>Mar – May 2027</td><td>Refine data model and rules with healthcare, compliance and data professionals</td><td><span class="pill" style="background:var(--panel)">Planned</span></td></tr>
+<tr><td>3. Controlled pilot</td><td>Jun – Dec 2027</td><td>One workflow with a partner agency, plan or vendor; measure review time, errors caught and audit-trail completeness</td><td><span class="pill" style="background:var(--panel)">Planned; no partner yet</span></td></tr>
+<tr><td>4. Extend</td><td>2028 onward</td><td>CHIP, other state health programs and federally funded grants</td><td><span class="pill" style="background:var(--panel)">Planned</span></td></tr>
+</tbody></table></div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p class="muted">Independent prototype, not affiliated with or endorsed by any government agency. All agencies, vendors, contracts and amounts shown are fictional. Page generated <span id="gen"></span> from the toolkit's own demo run.</p></div></footer>
+
+<script>
+{
+const D={"generated": "2026-12-06", "summary": {"invoices": 7, "caught": 4, "reviewed": 1981475.0, "approved": 1910250.0, "held": 35725.0, "rejected": 35500.0, "terms": 8, "deliverables": 35, "audit": 62, "audit_ok": true, "tests": 16, "templates": 15, "federal": 11}, "invoices": [{"vendor": "Example Enrollment Services, LLC", "number": "1001", "month": "Jan 2026", "amount": 35000.0, "first": "CLEAR", "checks": 1, "decision": "approve", "reasons": [], "note": ""}, {"vendor": "Example Health Plan, Inc.", "number": "CAP-2026-02", "month": "Feb 2026", "amount": 900000.0, "first": "HOLD", "checks": 2, "decision": "approve", "reasons": ["Data was not signed off (certified) by the vendor's executive, as federal rules require", "Report received but not yet reviewed and accepted by staff"], "note": "Encounter data now certified. Network adequacy gap escalated separately (not payment-linked)."}, {"vendor": "Example Enrollment Services, LLC", "number": "1002", "month": "Feb 2026", "amount": 35500.0, "first": "HOLD", "checks": 2, "decision": "approve", "reasons": ["Report is missing a required file", "Report received but not yet reviewed and accepted by staff"], "note": "February report resubmitted complete and accepted 4/25; lateness noted in vendor performance file."}, {"vendor": "Example Enrollment Services, LLC", "number": "1002", "month": "Feb 2026", "amount": 35500.0, "first": "HOLD", "checks": 1, "decision": "reject", "reasons": ["Report is missing a required file", "Report received but not yet reviewed and accepted by staff", "This invoice was already submitted"], "note": "Duplicate of invoice 1002."}, {"vendor": "Example Health Plan, Inc.", "number": "CAP-2026-03", "month": "Mar 2026", "amount": 904500.0, "first": "REVIEW", "checks": 1, "decision": "approve", "reasons": [], "note": "Only open item is network adequacy documentation, escalated separately."}, {"vendor": "Example Enrollment Services, LLC", "number": "1003", "month": "Mar 2026", "amount": 35725.0, "first": "HOLD", "checks": 1, "decision": "hold", "reasons": ["Report is missing a required file", "Report received but not yet reviewed and accepted by staff", "Vendor billed a different price than the contract allows"], "note": "Billed rate above contract; corrected invoice requested."}, {"vendor": "Example Enrollment Services, LLC", "number": "1004", "month": "Apr 2026", "amount": 35250.0, "first": "REVIEW", "checks": 1, "decision": "approve", "reasons": [], "note": "Report one day late; within tolerance, noted."}], "library": [{"title": "Encounter data submission", "citation": "42 CFR 438.242(c); 438.604(a)(1); 438.606", "source": "", "freq": "monthly", "pay": true, "kind": "Managed care"}, {"title": "Medical loss ratio (MLR) report", "citation": "42 CFR 438.8(k); 438.604(a)(3)", "source": "", "freq": "annual", "pay": false, "kind": "Managed care"}, {"title": "Assurance of adequate capacity / network adequacy documentation", "citation": "42 CFR 438.207(b)-(c); 438.604(a)(5); 438.68", "source": "", "freq": "annual", "pay": false, "kind": "Managed care"}, {"title": "Grievance and appeal report", "citation": "42 CFR 438.416; 438.66(c)", "source": "", "freq": "quarterly", "pay": false, "kind": "Managed care"}, {"title": "Quality performance measures and performance improvement projects", "citation": "42 CFR 438.330(c)-(d)", "source": "", "freq": "annual", "pay": false, "kind": "Managed care"}, {"title": "Annual report of overpayment recoveries", "citation": "42 CFR 438.608(d)(3); 438.604(a)(7)", "source": "", "freq": "annual", "pay": false, "kind": "Managed care"}, {"title": "Ownership and control disclosures", "citation": "42 CFR 438.602(c); 438.604(a)(6); 438.608(c)", "source": "", "freq": "annual", "pay": false, "kind": "Managed care"}, {"title": "Program integrity compliance program documentation", "citation": "42 CFR 438.608(a)(1)", "source": "", "freq": "annual", "pay": false, "kind": "Managed care"}, {"title": "Audited financial report", "citation": "42 CFR 438.3(m)", "source": "", "freq": "annual", "pay": false, "kind": "Managed care"}, {"title": "Subcontractor and delegation oversight report", "citation": "42 CFR 438.230", "source": "", "freq": "annual", "pay": false, "kind": "Managed care"}, {"title": "Periodic status / activity report", "citation": "", "source": "Common state contract reporting practice", "freq": "monthly", "pay": true, "kind": "Administrative vendor"}, {"title": "Service level / performance standards report", "citation": "", "source": "Common state contract reporting practice", "freq": "quarterly", "pay": false, "kind": "Administrative vendor"}, {"title": "Conflict of interest / independence attestation", "citation": "42 CFR 438.810(b) (enrollment brokers)", "source": "", "freq": "annual", "pay": true, "kind": "Administrative vendor"}, {"title": "Security assessment (e.g. SOC 2 Type II) report", "citation": "", "source": "Common state contract reporting practice", "freq": "annual", "pay": false, "kind": "Both"}, {"title": "Key personnel change notice", "citation": "", "source": "Common state contract reporting practice", "freq": "event_driven", "pay": false, "kind": "Both"}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd=v=>"$"+Number(v).toLocaleString("en-US",{maximumFractionDigits:v%1?2:0,minimumFractionDigits:v%1?2:0});
+const S=D.summary;
+$("kCaught").textContent=S.caught+" of "+S.invoices;
+$("kCaughtTxt").textContent="sample invoices were stopped for problems before any money went out";
+$("kMoney").innerHTML=[["Reviewed",S.reviewed],["Approved",S.approved],["On hold",S.held],["Rejected",S.rejected]].map(([k,v])=>`<dt>${usd(v)}</dt><dd>${k}</dd>`).join("");
+const DEC={approve:"Paid",hold:"On hold",reject:"Rejected"};
+$("ledger").innerHTML=D.invoices.map(i=>{
+ const why=i.reasons.length?"First check found: "+i.reasons.join("; ").toLowerCase()+"."+(i.checks>1?" Re-checked after the vendor fixed it.":""):"Matched the contract.";
+ return `<div class="row"><div><div class="who">${esc(i.vendor)}</div><div class="det">Invoice ${esc(i.number)}${(i.decision==='reject' && D.invoices.filter(x=>x.number===i.number).length>1) ? ' (duplicate resubmission)' : ''} · ${esc(i.month)}</div></div><span class="stamp ${i.first}">${i.first==="HOLD"?"STOPPED":i.first==="REVIEW"?"REVIEW":"PASSED"}</span><div><div class="amt">${usd(i.amount)}</div><div style="text-align:right"><span class="pill ${esc(i.decision||"")}">${DEC[i.decision]||"Pending"}</span></div></div><div class="why">${esc(why)}</div></div>`}).join("");
+$("facts").innerHTML=[[S.templates,"obligation templates in the rule library"],[S.federal,"tied to federal managed care rules"],[13,"automated pre-payment checks"],[S.terms,"requirements approved from 2 sample contracts"],[S.deliverables,"scheduled deliverables tracked"],[S.audit,"logged actions, chain "+(S.audit_ok?"verified":"BROKEN")],[S.tests,"automated tests passing"]].map(([v,l])=>`<div class="fact"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
+const F={monthly:"Monthly",quarterly:"Quarterly",annual:"Annual",one_time:"Once",event_driven:"When something changes"};
+$("lib").innerHTML=D.library.map(t=>`<tr><td>${esc(t.title)}</td><td>${esc(t.kind)}</td><td>${esc(t.citation||t.source)}</td><td>${F[t.freq]}</td><td>${t.pay?"Usually":"No"}</td></tr>`).join("");
+$("gen").textContent=D.generated;
+
+const FEE=25000,RATE=2.5,CAP=600000;
+const P={
+ "Clean invoice":{report:"ontime",late:0,file:true,acc:true,qty:4000,rate:2.5,total:35000,paid:105000,dup:false},
+ "Late report":{report:"late",late:3,file:true,acc:true,qty:4100,rate:2.5,total:35250,paid:140000,dup:false},
+ "Missing file":{report:"late",late:3,file:false,acc:false,qty:4200,rate:2.5,total:35500,paid:35000,dup:false},
+ "Wrong price":{report:"ontime",late:0,file:true,acc:true,qty:3900,rate:2.75,total:35725,paid:70000,dup:false},
+ "Duplicate":{report:"ontime",late:0,file:true,acc:true,qty:4200,rate:2.5,total:35500,paid:70000,dup:true},
+ "Over budget":{report:"ontime",late:0,file:true,acc:true,qty:4000,rate:2.5,total:35000,paid:580000,dup:false}};
+const ids=["report","late","file","acc","qty","rate","total","paid","dup"];
+let active="Wrong price";
+$("presets").innerHTML=Object.keys(P).map(k=>`<button type="button" data-p="${esc(k)}">${esc(k)}</button>`).join("");
+function load(k){active=k;const p=P[k];for(const id of ids){const el=$(id);if(el.type==="checkbox")el.checked=p[id];else el.value=p[id]}run()}
+function val(id){const el=$(id);return el.type==="checkbox"?el.checked:el.tagName==="SELECT"?el.value:Number(el.value)||0}
+function run(){
+ const v=Object.fromEntries(ids.map(id=>[id,val(id)]));const f=[];
+ $("late").disabled=v.report!=="late";
+ if(v.report==="missing")f.push(["e","Required monthly report not received; payment depends on it"]);
+ else{
+  if(v.report==="late"&&v.late>0)f.push(["w",`Report arrived ${v.late} day${v.late===1?"":"s"} late`]);
+  if(!v.file)f.push(["e","Report is missing its required data file"]);
+  if(!v.acc)f.push(["e","Report not yet reviewed and accepted by staff"]);}
+ if(Math.abs(v.rate-RATE)>0.005)f.push(["e",`Billed ${usd(v.rate)} per enrollment; the contract price is ${usd(RATE)}`]);
+ const expect=FEE+v.qty*v.rate;
+ if(Math.abs(expect-v.total)>0.01)f.push(["e",`Invoice total ${usd(v.total)} does not equal its lines, ${usd(expect)}`]);
+ if(v.dup)f.push(["e","This invoice number was already submitted"]);
+ if(v.paid+v.total>CAP)f.push(["e",`Paying this would bring the year to ${usd(v.paid+v.total)}, over the ${usd(CAP)} contract maximum`]);
+ const o=f.some(x=>x[0]==="e")?"HOLD":f.length?"REVIEW":"CLEAR";
+ const M={HOLD:"Do not release payment until the problems below are fixed. An approver can still override, with a written reason that is logged.",REVIEW:"Minor issues. Staff should look before approving, and note what they checked.",CLEAR:"Everything matches the contract. Ready for an approver's sign-off."};
+ const V=$("verdict");V.textContent=o==="HOLD"?"Hold payment":o==="REVIEW"?"Review first":"Clear to approve";V.style.color=`var(--${o==="HOLD"?"red":o==="REVIEW"?"amb":"grn"})`;
+ $("meaning").textContent=M[o];
+ $("finds").innerHTML=f.map(([s,t])=>`<li><span class="pill ${s==="e"?"HOLD":"REVIEW"}">${s==="e"?"Problem":"Note"}</span><span>${esc(t)}</span></li>`).join("");
+ $("calc").textContent=`Expected total: ${usd(FEE)} fee + ${v.qty.toLocaleString("en-US")} × ${usd(v.rate)} = ${usd(expect)}`;
+ for(const b of document.querySelectorAll("#presets button"))b.setAttribute("aria-pressed",b.dataset.p===active);
+}
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(b.dataset.p)});
+for(const id of ids)$(id).addEventListener("input",()=>{active="";run()});
+load(active);
+}
+</script>
+</body></html>
