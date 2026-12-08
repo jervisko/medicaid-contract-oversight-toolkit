@@ -26,6 +26,9 @@ def main() -> None:
     store = run_demo(work, log=lambda *a: None)["store"]
     site.mkdir(parents=True, exist_ok=True)
     (site / "dashboard.html").write_text((work / "dashboard.html").read_text())
+    og = ROOT / "showcase" / "og-image.png"  # link-preview image; regenerate with showcase/og_image.js
+    if og.exists():
+        (site / "og-image.png").write_bytes(og.read_bytes())
 
     contracts = {c.contract_id: c for c in store.list("contract")}
     runs = sorted(store.list("check_run"), key=lambda r: int(r.run_id.rsplit("#check", 1)[1]))
