@@ -6,9 +6,9 @@ and **what they billed**, so problems are flagged *before* payment rather than f
 Scope: oversight of administrative vendor and managed care contracts only. It does not cover beneficiary
 eligibility or medical claims adjudication.
 
-> **Status: Phase 1 (Build), v0.1.** Working demo running on **fictional** sample data. The rule library
-> citations are drafting aids; verify them against the current eCFR (42 CFR Part 438) and your state
-> contract before relying on them. This is not legal advice.
+> **Status: Phase 1 (Build).** Working demo running on **fictional** sample data. Rule library v0.2:
+> every federal citation was checked against the official eCFR text of 42 CFR Part 438, current as of
+> 2026-12-04. Citations are drafting aids, not legal advice; re-check them before relying on them.
 
 ## Quick start
 
@@ -83,6 +83,7 @@ Two fictional contracts: an enrollment broker (administrative) and a managed car
 - [x] Data model, rule library v0.1, extraction → approval → register → checks → audit → dashboard
 - [x] Configurable agency policy; role-based access; tamper-evident audit log; tests
 - [ ] AI-assisted extractor for free-form contract language (plugs into the `Extractor` interface; output stays `proposed`)
+- [x] Verify every federal citation against the official eCFR text (rule library v0.2)
 - [ ] Expand the rule library from public managed care reporting requirements and add a source link per entry
 - [ ] Import submissions and invoices from CSV/Excel (how most teams work today)
 - [ ] Simple web UI for reviewers (approve terms, accept submissions, decide payments)

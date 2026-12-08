@@ -1,21 +1,28 @@
-# Medicaid Contract Oversight Rule Library — v0.1 (Phase 1 draft)
+# Medicaid Contract Oversight Rule Library — v0.2 (Phase 1, citations verified)
 #
 # Each entry is a reusable obligation template. The extractor matches contract language
 # against `keywords` and pre-fills the proposed term; staff then approve or edit it.
 #
-# IMPORTANT: Citations are drafting aids, not legal advice. Verify each against the current
-# eCFR (ecfr.gov, 42 CFR Part 438) and your state contract before relying on them. Federal
-# rules mostly say WHAT must be reported; frequency and due dates are usually set by the
-# state contract, so `default_frequency` / `default_due_offset_days` are starting points only.
+# Federal citations were checked line by line against the official eCFR text of 42 CFR Part 438,
+# current as of 2026-12-04 (see `verified` on each entry). They are drafting aids, not legal
+# advice: re-check against the current eCFR and your state contract before relying on them.
+# Federal rules mostly say WHAT must be submitted; frequency and due dates are usually set by
+# the state contract, so `default_frequency` / `default_due_offset_days` are starting points only
+# (except where the regulation itself fixes a deadline, noted per entry).
+#
+# Certification: under 42 CFR 438.606 the data, documentation and information in 438.604 (which
+# includes anything else the State requires under 438.604(b)) must be certified by the plan's CEO,
+# CFO, or a delegate reporting directly to them, submitted at the same time as the data.
 
-version: "0.1.0"
+version: "0.2.0"
 
 obligations:
   # ---------------------------------------------------------------- managed care (42 CFR 438)
   - id: MC-ENC-01
     title: Encounter data submission
     applies_to: [managed_care]
-    citation: "42 CFR 438.242(c); 438.604(a)(1); 438.606"
+    citation: "42 CFR 438.242(c); 438.604(a)(1); 438.606; 438.818"
+    verified: "eCFR 42 CFR Part 438, current as of 2026-12-04"
     keywords: ["encounter data"]
     default_frequency: monthly
     default_due_offset_days: 30
@@ -27,32 +34,36 @@ obligations:
   - id: MC-MLR-01
     title: Medical loss ratio (MLR) report
     applies_to: [managed_care]
-    citation: "42 CFR 438.8(k); 438.604(a)(3)"
+    citation: "42 CFR 438.8(k)(1)-(2); 438.604(a)(3)"
+    verified: "eCFR 42 CFR Part 438, current as of 2026-12-04"
     keywords: ["medical loss ratio", "mlr report"]
     default_frequency: annual
     default_due_offset_days: 365
     evidence: [report, certification]
     certification_required: true
     payment_linked: false
-    notes: Federal rule requires submission within 12 months of the end of the MLR reporting year.
+    notes: "438.8(k)(2): submit within a State-set timeframe that must be within 12 months of the end of the MLR reporting year."
 
   - id: MC-NET-01
     title: Assurance of adequate capacity / network adequacy documentation
     applies_to: [managed_care]
     citation: "42 CFR 438.207(b)-(c); 438.604(a)(5); 438.68"
+    verified: "eCFR 42 CFR Part 438, current as of 2026-12-04"
     keywords: ["network adequacy", "adequate capacity"]
     default_frequency: annual
     default_due_offset_days: 30
     evidence: [report, provider network file]
     certification_required: true
     payment_linked: false
-    notes: Due at contracting, at least annually, and on any significant change in operations.
+    notes: "438.207(c): at contract entry, at least annually, and on any significant change in operations affecting capacity."
 
   - id: MC-GA-01
     title: Grievance and appeal report
     applies_to: [managed_care]
-    citation: "42 CFR 438.416; 438.66(c)"
+    citation: "42 CFR 438.416(a); 438.66(c)(2)"
+    verified: "eCFR 42 CFR Part 438, current as of 2026-12-04"
     keywords: ["grievance", "appeal log"]
+    notes: Federal rule requires plans to keep grievance and appeal records and the State to review them; any periodic report is State-defined.
     default_frequency: quarterly
     default_due_offset_days: 30
     evidence: [report, data file]
@@ -63,6 +74,7 @@ obligations:
     title: Quality performance measures and performance improvement projects
     applies_to: [managed_care]
     citation: "42 CFR 438.330(c)-(d)"
+    verified: "eCFR 42 CFR Part 438, current as of 2026-12-04"
     keywords: ["performance measure", "performance improvement project"]
     default_frequency: annual
     default_due_offset_days: 180
@@ -74,6 +86,7 @@ obligations:
     title: Annual report of overpayment recoveries
     applies_to: [managed_care]
     citation: "42 CFR 438.608(d)(3); 438.604(a)(7)"
+    verified: "eCFR 42 CFR Part 438, current as of 2026-12-04"
     keywords: ["overpayment"]
     default_frequency: annual
     default_due_offset_days: 90
@@ -84,7 +97,8 @@ obligations:
   - id: MC-PI-02
     title: Ownership and control disclosures
     applies_to: [managed_care]
-    citation: "42 CFR 438.602(c); 438.604(a)(6); 438.608(c)"
+    citation: "42 CFR 438.608(c)(2); 438.604(a)(6); 438.602(c); 455.104"
+    verified: "eCFR 42 CFR Part 438, current as of 2026-12-04"
     keywords: ["ownership and control", "disclosure of ownership"]
     default_frequency: annual
     default_due_offset_days: 30
@@ -96,6 +110,7 @@ obligations:
     title: Program integrity compliance program documentation
     applies_to: [managed_care]
     citation: "42 CFR 438.608(a)(1)"
+    verified: "eCFR 42 CFR Part 438, current as of 2026-12-04"
     keywords: ["compliance program", "compliance plan"]
     default_frequency: annual
     default_due_offset_days: 30
@@ -107,7 +122,9 @@ obligations:
     title: Audited financial report
     applies_to: [managed_care]
     citation: "42 CFR 438.3(m)"
+    verified: "eCFR 42 CFR Part 438, current as of 2026-12-04"
     keywords: ["audited financial"]
+    notes: Annual audited financial reports specific to the Medicaid contract (GAAP and GAAS).
     default_frequency: annual
     default_due_offset_days: 180
     evidence: [audited financial statements]
@@ -118,12 +135,40 @@ obligations:
     title: Subcontractor and delegation oversight report
     applies_to: [managed_care]
     citation: "42 CFR 438.230"
+    verified: "eCFR 42 CFR Part 438, current as of 2026-12-04"
     keywords: ["subcontract", "delegated"]
+    notes: Federal rule keeps the plan fully responsible for delegated work and sets required subcontract terms; any oversight report is State-defined.
     default_frequency: annual
     default_due_offset_days: 60
     evidence: [report]
     certification_required: false
     payment_linked: false
+
+  - id: MC-PI-04
+    title: Report of overpayments identified or recovered
+    applies_to: [managed_care]
+    citation: "42 CFR 438.608(a)(2)"
+    verified: "eCFR 42 CFR Part 438, current as of 2026-12-04"
+    keywords: ["overpayments identified", "potential fraud"]
+    default_frequency: event_driven
+    default_due_offset_days: 30
+    evidence: [report]
+    certification_required: false
+    payment_linked: false
+    notes: "Federal deadline: within 30 calendar days, specifying overpayments due to potential fraud."
+
+  - id: MC-PI-05
+    title: Report of capitation or other payments above contract amounts
+    applies_to: [managed_care]
+    citation: "42 CFR 438.608(c)(3)"
+    verified: "eCFR 42 CFR Part 438, current as of 2026-12-04"
+    keywords: ["in excess of", "excess payment"]
+    default_frequency: event_driven
+    default_due_offset_days: 60
+    evidence: [report]
+    certification_required: false
+    payment_linked: false
+    notes: "Federal deadline: within 60 calendar days of identifying the excess payment."
 
   # ------------------------------------------- administrative vendors (common state practice)
   - id: AV-STAT-01
@@ -153,7 +198,8 @@ obligations:
   - id: AV-COI-01
     title: Conflict of interest / independence attestation
     applies_to: [administrative]
-    citation: "42 CFR 438.810(b) (enrollment brokers)"
+    citation: "42 CFR 438.810(b)(1)-(2) (enrollment brokers)"
+    verified: "eCFR 42 CFR Part 438, current as of 2026-12-04"
     keywords: ["conflict of interest", "independence"]
     default_frequency: annual
     default_due_offset_days: 30

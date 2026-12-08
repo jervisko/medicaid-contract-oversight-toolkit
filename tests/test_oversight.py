@@ -25,6 +25,8 @@ def test_library_ids_unique_and_valid():
     for t in LIB.templates:
         assert t.default_frequency in ("monthly", "quarterly", "annual", "one_time", "event_driven")
         assert t.citation or t.source, f"{t.id} needs a citation or a source"
+        if t.citation and "CFR" in t.citation:
+            assert t.verified, f"{t.id} cites federal regulation but has no verification record"
 
 
 def test_extract_contract_header_and_rates():

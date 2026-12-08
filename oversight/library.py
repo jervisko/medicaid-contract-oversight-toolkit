@@ -21,6 +21,7 @@ class RuleTemplate:
     citation: str | None = None
     source: str | None = None
     notes: str | None = None
+    verified: str | None = None  # where and when the citation was checked against official text
 
 
 @dataclass
