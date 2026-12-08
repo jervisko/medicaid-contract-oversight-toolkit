@@ -2,7 +2,7 @@
 :root{color-scheme:light;--ink:#101418;--soft:#4a5560;--rule:#dde2e7;--panel:#f4f6f8;--yellow:#ffd84a;
   --red:#b42318;--redbg:#fdecea;--green:#18794e;--greenbg:#e7f6ee;--amber:#8a5a00;--amberbg:#fff4d6;--blue:#1d4ed8}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"liga" 0,"calt" 0}
 a{color:var(--ink)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
 header.top{border-bottom:4px solid var(--yellow);background:#fff}
