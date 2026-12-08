@@ -77,8 +77,29 @@ th{font-size:13px;color:var(--soft);font-weight:700;border-bottom:2px solid var(
 .cols ul{margin:0;padding-left:18px}.cols li{margin-bottom:6px}
 a{color:inherit}
 footer{border-top:1px solid var(--rule)}
-@media(max-width:900px){.hero,.tool{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){border-left:0;padding-left:0}.cols{grid-template-columns:minmax(0,1fr)}.result{position:static}}
-@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.step+.step{border-left:0;padding-left:0;border-top:1px solid var(--rule)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--soft)}.frame{height:600px}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.cta a{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.cta a.primary{background:var(--ink);color:var(--bg)}
+.cta a:hover{background:var(--yel);color:var(--yink);border-color:var(--yink)}
+.cta a:focus-visible{outline:3px solid #2f6fdf;outline-offset:2px}
+.prob{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start;margin-top:18px}
+.stat{border-top:2px solid var(--ink);padding-top:12px}
+.stat .v{font-size:clamp(44px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.stat .l{font-size:15px;margin-top:6px}.stat .src{font-size:13px;color:var(--soft);margin-top:6px}
+.stat+.stat{margin-top:22px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);margin-top:14px}
+.flow div{padding:12px 14px}.flow div+div{border-left:1px solid var(--rule)}
+.flow b{display:block;font-size:17px}.flow span{font-size:14px;color:var(--soft)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.who div{border-top:1px solid var(--rule);padding-top:10px;font-size:15px}
+.diff td:first-child{font-weight:700;white-space:nowrap}
+.diff td:nth-child(2){color:var(--soft)}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;align-items:start}
+.dash ul{margin:0;padding-left:18px}.dash li{margin-bottom:8px}
+pre{background:var(--panel);border:1px solid var(--rule);padding:14px 16px;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0 14px}
+.runs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:16px}
+@media(max-width:900px){.hero,.tool,.prob,.dash,.runs{grid-template-columns:minmax(0,1fr)}.who{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){border-left:0;padding-left:0}.cols{grid-template-columns:minmax(0,1fr)}.result{position:static}}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.flow div+div{border-left:0;border-top:1px solid var(--rule)}.diff td:first-child{white-space:normal}.steps{grid-template-columns:minmax(0,1fr)}.step+.step{border-left:0;padding-left:0;border-top:1px solid var(--rule)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--soft)}.frame{height:600px}}
 @media(prefers-reduced-motion:reduce){.stamp{transform:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
@@ -86,14 +107,38 @@ footer{border-top:1px solid var(--rule)}
 <h1>Medicaid Contract Oversight Toolkit</h1>
 <p class="sub-framework" style="margin:-4px 0 10px;font-weight:600;opacity:.75">Prototype of the State Medicaid Contract Oversight &amp; Data Validation Framework</p>
 <p class="lead">A working prototype that checks what a vendor delivered and billed against what its contract requires, before a state agency releases payment. Staff make every final decision; the software flags problems and keeps a tamper-evident record.</p>
-<div class="status"><span><b>Working prototype</b>, version 0.1</span><span>Phase 1 of 4: Build</span><span>Results below come from a real run on <b>fictional</b> sample contracts</span></div>
+<div class="status"><span><b>Working prototype</b>, version 0.2</span><span>Open source, MIT licence</span><span>Phase 1 of 4: Build</span><span>Results below come from a real run on <b>fictional</b> sample contracts</span></div>
+<div class="cta"><a class="primary" href="#try">Try the checks yourself</a><a href="dashboard.html">Open the live dashboard</a><a href="https://github.com/jervisko/medicaid-contract-oversight-toolkit">View the source code</a></div>
 <div class="hero">
 <div class="slab"><div><div class="big" id="kCaught"></div><p id="kCaughtTxt"></p></div>
 <dl id="kMoney"></dl><div class="sm">Fictional demonstration data. No real agency, vendor or payment is shown.</div></div>
 <div><h3>Demo run: every invoice, what the checks found, what staff decided</h3><div class="ledger" id="ledger"></div></div>
 </div></div></section>
 
-<nav class="scroll" aria-label="Sections"><a href="#try">Try the checks</a><a href="#how">How it works</a><a href="#built">What is built</a><a href="#library">Rule library</a><a href="#dashboard">Demo dashboard</a><a href="#status">Status and plan</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#problem">The problem</a><a href="#try">Try the checks</a><a href="#how">How it works</a><a href="#built">What is built</a><a href="#library">Rule library</a><a href="#dashboard">Demo dashboard</a><a href="#run">Run it yourself</a><a href="#status">Status and plan</a></nav>
+
+<section class="band" id="problem"><div class="wrap">
+<h2>Problems with vendor work are often found after the money is gone</h2>
+<div class="prob">
+<div>
+<div class="stat"><div class="v">$931.7B</div><div class="l">Medicaid spending in 2024. Most states deliver much of it through contracted health plans and administrative vendors.</div><div class="src">Source: CMS, National Health Expenditure Fact Sheet</div></div>
+<div class="stat"><div class="v">42 CFR 438</div><div class="l">Federal managed care rules require states to monitor these contracts and the reports vendors must submit.</div><div class="src">Source: Electronic Code of Federal Regulations</div></div>
+</div>
+<div>
+<p class="lead">Many contract teams still track vendor obligations across email, spreadsheets and shared folders. Late reports, missing documents and billing mismatches are easy to miss, and they often surface only in an audit, after payment has already gone out.</p>
+<p>This toolkit connects three records that usually live apart, and checks them against each other before any payment is approved:</p>
+<div class="flow"><div><b>Promised</b><span>What the contract requires: reports, deadlines, prices</span></div><div><b>Delivered</b><span>What the vendor actually submitted, and when</span></div><div><b>Billed</b><span>What the vendor is asking to be paid</span></div></div>
+<p class="muted" style="margin-top:12px">Scope: oversight of administrative vendor and managed care contracts. It does not cover beneficiary eligibility or medical claims processing.</p>
+</div></div>
+<h3 style="margin-top:30px">What makes it different</h3>
+<div class="scroll"><table class="diff"><thead><tr><th></th><th>Typical approach today</th><th>This toolkit</th></tr></thead><tbody>
+<tr><td>Built for Medicaid</td><td>General contract software must be configured from scratch for Medicaid rules.</td><td>Comes with a library of obligations tied to federal managed care rules, each citation checked against the official text.</td></tr>
+<tr><td>Reusable across states</td><td>Each agency builds its own trackers or buys an enterprise platform.</td><td>Open, shareable templates and rules any state can adapt, including teams without a large IT budget.</td></tr>
+<tr><td>Works with what exists</td><td>New systems often need major integration and long procurement.</td><td>Sits alongside existing document and finance systems, so a team can start with one contract.</td></tr>
+<tr><td>Checks before payment</td><td>Problems are often found later, in audits or reviews.</td><td>Missing or late deliverables and billing errors are flagged before an invoice is approved.</td></tr>
+</tbody></table></div>
+<div class="who"><div><b>State contract and compliance teams</b><br>especially smaller or under-resourced programs</div><div><b>Federal oversight</b><br>through cleaner, more consistent records</div><div><b>Taxpayers</b><br>through payments that match verified work</div></div>
+</div></section>
 
 <section class="band alt" id="try"><div class="wrap">
 <h2>Try the checks on a sample invoice</h2>
@@ -137,9 +182,9 @@ footer{border-top:1px solid var(--rule)}
 <p>Counts below are read from the code and the demo run that produced this page.</p>
 <div class="facts" id="facts"></div>
 <div class="cols">
-<div><h3>Works now</h3><ul><li>Contract reading for consistently formatted contracts</li><li>Approval workflow and deliverable schedule</li><li>13 automated pre-payment checks, configurable per agency</li><li>Tamper-evident activity log with verification</li><li>Leadership dashboard and spreadsheet exports</li></ul></div>
+<div><h3>Works now</h3><ul><li>Contract reading for consistently formatted contracts</li><li>Approval workflow and deliverable schedule</li><li>13 automated pre-payment checks, configurable per agency</li><li>Tamper-evident activity log with verification</li><li>Interactive leadership dashboard: vendor filter, delivery calendar, vendor scorecard, invoice histories</li><li>Rule library with every federal citation verified against the official eCFR text</li><li>Spreadsheet exports of findings and the activity log</li></ul></div>
 <div><h3>Not yet</h3><ul><li>Reading free-form real-world contracts (AI-assisted step planned)</li><li>Importing an agency's existing spreadsheets</li><li>A web screen for reviewers; actions run from the command line today</li><li>Use with real agency data or a live pilot</li></ul></div>
-<div><h3>Built with</h3><ul><li>Python with SQLite: no licence costs, runs on an ordinary laptop</li><li>Rules and agency policy kept in plain text files staff can read</li><li>Designed to sit beside existing document and finance systems</li></ul></div>
+<div><h3>Built with</h3><ul><li>Python with SQLite: no licence costs, runs on an ordinary laptop</li><li>Rules and agency policy kept in plain text files staff can read</li><li>Designed to sit beside existing document and finance systems</li><li>Open source under the MIT licence: <a href="https://github.com/jervisko/medicaid-contract-oversight-toolkit">source code on GitHub</a></li></ul></div>
 </div></div></section>
 
 <section class="band" id="library"><div class="wrap">
@@ -151,13 +196,39 @@ footer{border-top:1px solid var(--rule)}
 
 <section class="band alt" id="dashboard"><div class="wrap">
 <h2>The leadership dashboard from the demo run</h2>
-<p>What a contract manager or director would see as of May 31, 2026 in the fictional scenario. <a href="dashboard.html">Open it on its own page</a>.</p>
-<div class="frame"><iframe src="dashboard.html" title="Demo leadership dashboard" loading="lazy"></iframe></div>
+<div class="dash"><div>
+<p>What a contract manager or director would see as of May 31, 2026 in the fictional scenario.</p>
+<ul><li><b>Vendor filter</b> updates every figure on the page</li><li><b>Delivery calendar</b> shows every required report by month: on time, late or overdue</li><li><b>Vendor scorecard</b> tracks on-time delivery and contract value used</li><li><b>Invoice histories</b> show each check and decision, with reasons</li><li><b>Activity log</b> is searchable and tamper-evident</li></ul>
+<div class="cta" style="margin-top:14px"><a class="primary" href="dashboard.html">Open full screen</a></div>
+</div>
+<div class="frame" style="margin-top:0"><iframe src="dashboard.html" title="Demo leadership dashboard" loading="lazy"></iframe></div>
+</div></div></section>
+
+<section class="band" id="run"><div class="wrap">
+<h2>Run it yourself in two minutes</h2>
+<p>Everything on this page is produced by the toolkit. Anyone can download it and reproduce the results on an ordinary laptop with Python 3.10 or newer.</p>
+<div class="runs"><div>
+<h3>1. Download and install</h3>
+<pre>git clone https://github.com/jervisko/medicaid-contract-oversight-toolkit.git
+cd medicaid-contract-oversight-toolkit
+pip install -e ".[dev]"</pre>
+<h3>2. Run the demo</h3>
+<pre>python -m oversight demo</pre>
+<p class="muted">Reads the sample contracts, approves their requirements, runs every invoice through the checks, and writes the dashboard to <code>demo_output/dashboard.html</code>.</p>
+</div><div>
+<h3>3. Check it</h3>
+<pre>python -m pytest
+python -m oversight verify-audit demo_output/oversight.db
+python -m oversight library</pre>
+<p class="muted">Runs the automated tests, confirms the activity log has not been altered, and lists the rule library with its citations.</p>
+<h3>4. Rebuild this page</h3>
+<pre>python showcase/build.py</pre>
+</div></div>
 </div></section>
 
-<section class="band" id="status"><div class="wrap">
+<section class="band alt" id="status"><div class="wrap">
 <h2>Status and plan</h2>
-<p>Medicaid spending reached $931.7 billion in 2024 (CMS National Health Expenditure data), much of it paid through contracted health plans and vendors that federal rules (42 CFR Part 438) require states to monitor. The aim is an open toolkit any state can adapt, including programs without a large IT budget.</p>
+<p>The aim is an open toolkit any state can adapt, including programs without a large IT budget. Phase 1 is under way; later phases have not started.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Phase</th><th>When</th><th>What</th><th>Status</th></tr></thead><tbody>
 <tr><td>1. Build</td><td>Dec 2026 – Feb 2027</td><td>Working demo and first rule library, tested on sample records; shared openly</td><td><span class="pill REVIEW">In progress: prototype working</span></td></tr>
 <tr><td>2. Expert review</td><td>Mar – May 2027</td><td>Refine data model and rules with healthcare, compliance and data professionals</td><td><span class="pill" style="background:var(--panel)">Planned</span></td></tr>
@@ -166,7 +237,7 @@ footer{border-top:1px solid var(--rule)}
 </tbody></table></div>
 </div></section>
 
-<footer class="band"><div class="wrap"><p class="muted">Independent prototype, not affiliated with or endorsed by any government agency. All agencies, vendors, contracts and amounts shown are fictional. Page generated <span id="gen"></span> from the toolkit's own demo run.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="muted"><a href="https://github.com/jervisko/medicaid-contract-oversight-toolkit">Source code on GitHub</a> · MIT licence. Independent prototype, not affiliated with or endorsed by any government agency. All agencies, vendors, contracts and amounts shown are fictional. Page generated <span id="gen"></span> from the toolkit's own demo run.</p></div></footer>
 
 <script>
 {
