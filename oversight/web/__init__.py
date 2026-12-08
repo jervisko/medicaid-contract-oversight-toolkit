@@ -24,6 +24,7 @@ from ..library import RuleLibrary
 from ..models import EvidenceFile, Invoice, InvoiceLine, Submission
 from ..schedule import deliverable_status, latest_submission
 from ..service import OversightService, PermissionDenied, User
+from . import real_contract
 from .sandbox import Sandboxes
 
 ROLES = {
@@ -336,6 +337,14 @@ def create_app(sandbox_dir: str | None = None) -> Flask:
     @app.get("/dashboard")
     def dashboard():
         return render_dashboard(g.store, boxes.as_of)
+
+    @app.get("/real-contract")
+    def real_contract_page():
+        d = real_contract.load()
+        c = d["contract"]
+        return render_template("real_contract.html", d=d, start=date.fromisoformat(c["start_date"]),
+                               end=date.fromisoformat(c["end_date"]),
+                               sims=real_contract.simulated_checks(boxes.policy))
 
     @app.errorhandler(404)
     def not_found(e):

@@ -9,6 +9,9 @@
 <h3>{{ title }}</h3><p class="small">{{ text }}</p><a class="btn small {{ '' if ok else 'primary' }}" href="{{ href }}">{{ 'Look again' if ok else 'Go' }}</a></div></div>
 {% endfor %}
 </div>
+<div class="card todo" style="margin-top:14px"><h3>See it on a real contract</h3>
+<p class="small">The tasks above use invented data. The AI contract reader was also tested on a real, publicly posted Louisiana Medicaid contract: see the 49 requirements it found, how accurate it was, and simulated invoices checked against it.</p>
+<a class="btn small primary" href="{{ url_for('real_contract_page') }}">Open the real contract</a></div>
 <h2>Who is who</h2>
 <div class="grid">
 {% for k, r in ROLES.items() %}<div class="card"><h3>{{ r[1] }}{% if session.role==k %} <span class="pill">you</span>{% endif %}</h3><p class="small" style="margin:0">{{ r[2]|capitalize }}.</p></div>{% endfor %}

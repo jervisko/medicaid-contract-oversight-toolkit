@@ -7,19 +7,21 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head><body>
 <header class="top"><div class="wrap">
-<a class="brand" href="{{ url_for('home') }}">Medicaid Contract Oversight Toolkit<small>Try it yourself: fictional sample data</small></a>
 {% set ep = request.endpoint %}
+<a class="brand" href="{{ url_for('home') }}">Medicaid Contract Oversight Toolkit<small>Try it yourself: sample data and one real contract</small></a>
 <nav class="main" aria-label="Main">
 <a href="{{ url_for('home') }}" class="{{ 'on' if ep=='home' }}">Start</a>
 <a href="{{ url_for('requirements') }}" class="{{ 'on' if ep=='requirements' }}">1. Requirements</a>
 <a href="{{ url_for('reports') }}" class="{{ 'on' if ep=='reports' }}">2. Reports</a>
 <a href="{{ url_for('invoices') }}" class="{{ 'on' if ep in ('invoices','invoice','new_invoice') }}">3. Invoices</a>
 <a href="{{ url_for('activity') }}" class="{{ 'on' if ep=='activity' }}">4. Activity log</a>
+<a href="{{ url_for('real_contract_page') }}" class="{{ 'on' if ep=='real_contract_page' }}">Real contract</a>
 <a href="{{ url_for('dashboard') }}" target="_blank" rel="noopener">Dashboard ↗</a>
 </nav>
 </div></header>
 <div class="banner"><div class="wrap">
-<span>You are working in your own private copy of fictional sample data. Today's date in the demo is <b>{{ AS_OF.strftime('%B %-d, %Y') }}</b>.</span>
+{% if ep == 'real_contract_page' %}<span>This page uses a <b>real, publicly posted contract</b>. The invoices checked against it are simulated.</span>
+{% else %}<span>You are working in your own private copy of fictional sample data. Today's date in the demo is <b>{{ AS_OF.strftime('%B %-d, %Y') }}</b>.</span>{% endif %}
 <form class="role" method="post" action="{{ url_for('set_role') }}">
 <label for="role" style="margin:0">Acting as</label>
 <select id="role" name="role" onchange="this.form.submit()">
@@ -32,5 +34,5 @@
 {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}" role="status">{{ msg }}</div>{% endfor %}
 {% block body %}{% endblock %}
 </div></main>
-<footer><div class="wrap">Independent prototype, not affiliated with or endorsed by any government agency. All agencies, vendors, contracts and amounts are fictional. Your copy of the data is deleted after 24 hours. <a href="https://jervisko.github.io/medicaid-contract-oversight-toolkit/">Project homepage</a></div></footer>
+<footer><div class="wrap">Independent prototype, not affiliated with or endorsed by any government agency. {% if ep == 'real_contract_page' %}The contract on this page is a public record posted by the Louisiana Department of Health; the invoices are simulated. Everything else in the demo is fictional sample data.{% else %}All agencies, vendors, contracts and amounts are fictional, except the publicly posted contract on the <a href="{{ url_for('real_contract_page') }}">Real contract</a> page.{% endif %} Your copy of the data is deleted after 24 hours. <a href="https://jervisko.github.io/medicaid-contract-oversight-toolkit/">Project homepage</a></div></footer>
 </body></html>

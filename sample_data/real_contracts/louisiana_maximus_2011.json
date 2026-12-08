@@ -1,0 +1,840 @@
+{
+ "_about": "A real, publicly posted state Medicaid contract, read by the AI contract reader (oversight extract --ai) on 2026-12-08 and then checked by hand against the contract text. Page numbers and the deadline category were added during that check.",
+ "source_url": "https://ldh.la.gov/assets/docs/Making_Medicaid_Better/Resources/CCN_Executed_Contracts/Maximus_Contract.pdf",
+ "contract": {
+  "contract_id": "CFMS 708339 / DHH 057770",
+  "agency": "Louisiana Department of Health and Hospitals, Bureau of Health Services Financing",
+  "vendor": "MAXIMUS Health Services, Inc.",
+  "contract_type": "administrative",
+  "start_date": "2011-11-01",
+  "end_date": "2014-10-31",
+  "max_value": 11888545.0,
+  "purpose": "Choice counseling, enrollment and disenrollment for the Medicaid Coordinated Care Network (CCN) program",
+  "pages": 18
+ },
+ "review": {
+  "real_obligations": 49,
+  "quotes_exact": 48,
+  "stated_deadlines_correct": 14,
+  "stated_deadlines": 14,
+  "missed": [
+   "Mail confirmation letters within 2 business days (5 during the initial transition)",
+   "Mail enrollment packets within 2 business days of receiving the eligibility file",
+   "Identify incomplete enrollment forms the same or the next business day",
+   "Answer 95% of calls with no more than a 2-minute wait; return after-hours messages the next business day",
+   "Send an annual summary report for each health plan starting January 2013",
+   "Notify each member in writing at least once a year of the right to change plans",
+   "Keep records for 4 years, and logs of health-information disclosures for 6 years",
+   "Implement state policy changes within 60 days"
+  ]
+ },
+ "warnings": [
+  "No unit rates found; invoice rate checks will flag every line.",
+  "1 term(s) quote text that could not be found in the contract."
+ ],
+ "terms": [
+  {
+   "n": "T01",
+   "title": "Monthly invoice (PMPM enrollment broker billing)",
+   "frequency": "monthly",
+   "due_offset_days": 15,
+   "fixed_due_date": null,
+   "payment_linked": true,
+   "library_id": null,
+   "page": 1,
+   "quote": "The Contractor shall submit a monthly invoice no later than 15 days following the month of seNices for the total number of members included on the full X12 834 Member Enrollment File sent to the Medicaid Fiscal Intermediary, CCN activities and GNOCHC activities shall be shown separately, Payment will be determined by the number of members times the Per Member Per Month (PMPM) amount.",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": [
+    "The PMPM rate is not stated in the contract text provided, so no rate was entered. It may be in Attachment 3 or Exhibit F (RFP/proposal); confirm.",
+    "Invoice must show CCN and GNOCHC activities separately.",
+    "Payment is made only upon approval of the Medicaid CCN Project Director (Ruth Kennedy)."
+   ]
+  },
+  {
+   "n": "T02",
+   "title": "Performance bond (10% of annual contract amount)",
+   "frequency": "one_time",
+   "due_offset_days": 10,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 1,
+   "quote": "Within ten (10) days of th e signing of the contract. The Contractor shall procure, submit and maintain a Performance Bond in the amount of ten (10) percent of the annual contract amount and be renewable annually.",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": [
+    "Due 10 days after contract signing. The signing date is not legible in the document, so no calendar date was set.",
+    "The 'Within ten (10) days' phrase appears as a separate fragment in the scanned text. It is assumed to apply to the performance bond.",
+    "The bond must be renewed annually. Consider adding a separate annual renewal reminder."
+   ]
+  },
+  {
+   "n": "T03",
+   "title": "Final invoices after termination",
+   "frequency": "event_driven",
+   "due_offset_days": 15,
+   "fixed_due_date": null,
+   "payment_linked": true,
+   "library_id": null,
+   "page": 1,
+   "quote": "Conlractor obligated to submilfinal invoices 10 Agency within fifteen (15) days after termination 01 conlract",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": [
+    "Triggered by contract termination or expiration.",
+    "Marked payment-linked because the final invoice is the request for final payment. The text does not expressly forfeit payment for late submission; confirm."
+   ]
+  },
+  {
+   "n": "T04",
+   "title": "Audit report submission",
+   "frequency": "event_driven",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 2,
+   "quote": "Contractor shall comply with federal and state laws and/or DHH Policy requiring an audit of the Contractor's operation as a whole or of specific program activities. Audit reports shall be sent within th irty (30) days after the completion of the audit. but no later than six (6) months after the end of the audit period. If an audit is performed within the contract period, for any period, four (4) copies of the audit report shall be sent to the Department of Health and Hospitals. Attention: Division of Fiscal Management, P.O. Box 91117, Baton Rouge, LA 70821-3797 and one (1) copy of the audit shall be sent 10 the originating DHH Office.",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": [
+    "Due 30 days after audit completion, but no later than 6 months after the end of the audit period.",
+    "Four copies go to the DHH Division of Fiscal Management and one copy to the originating DHH office.",
+    "MC-FIN-01 applies only to managed care, so no library rule was assigned."
+   ]
+  },
+  {
+   "n": "T05",
+   "title": "Records production upon DHH request",
+   "frequency": "event_driven",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 2,
+   "quote": "Contractor shall make available to the Department such records within thirty (30) days of the Department's written request and shall deliver such records to the Department's central office in Baton Rouge. Louisiana, all without expense to the Department.",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": [
+    "Triggered by a written DHH request."
+   ]
+  },
+  {
+   "n": "T06",
+   "title": "Notice of assignment or transfer of contract claims",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 2,
+   "quote": "Notice of any such assignment or transfer shall be promptly furnished to the Department and the Division of Administration . Office of Contractual Review.",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "The contract says 'promptly' without a specific number of days. 0 days was assumed; set an internal standard."
+   ]
+  },
+  {
+   "n": "T07",
+   "title": "Certificates of insurance",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 2,
+   "quote": "Certificates of Insurance shall be filed with the Department for approval.",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "No deadline is stated. Assumed due at contract start (2011-11-01) and again upon policy renewal."
+   ]
+  },
+  {
+   "n": "T08",
+   "title": "Advance notice of insurance cancellation, expiration or change",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 2,
+   "quote": "Said policies shall not be canceled, perm itted to expire, or be changed without thirty (30) days advance written notice to the Department.",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "Notice is due 30 days BEFORE the cancellation, expiration or change, not after. Offset entered as 0; the reviewer should treat this as a 30-day advance deadline."
+   ]
+  },
+  {
+   "n": "T09",
+   "title": "Confidentiality rules and facility access procedures for DHH approval",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 2,
+   "quote": "(The Contractor shall establish, subject to review and approval of the Department. confidentiality rules and facility access procedures.)",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "No deadline is stated. Assumed due at contract start."
+   ]
+  },
+  {
+   "n": "T10",
+   "title": "Request for prior approval of subcontracts",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 3,
+   "quote": "1 ontralto~; Lr not enter into DOY SUbco~tracl for work or services contemplated un~er thiS contract without obtaining prior wriUen approval of the Department.",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "The source text is OCR-garbled and was copied as it appears.",
+    "Approval must be obtained before entering any subcontract. Incidental supplies and services are exempt."
+   ]
+  },
+  {
+   "n": "T11",
+   "title": "Vendor invoice with equipment reimbursement request",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": true,
+   "library_id": null,
+   "page": 3,
+   "quote": "Contractor must submit vendor invoice with reimbursement request.",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "Applies to equipment of $1,000 or more with a useful life of at least 1 year.",
+    "Marked payment-linked because the vendor invoice supports reimbursement; confirm."
+   ]
+  },
+  {
+   "n": "T12",
+   "title": "Equipment inventory list on acquisition",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 3,
+   "quote": "The contractor has the responsibility to submit to the Contract Monitor an inventory list of DHH equipment items when acquired under the contract and any additions to the listing as they occur.",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "Due 'as they occur'. No specific number of days is stated."
+   ]
+  },
+  {
+   "n": "T13",
+   "title": "Quarterly updated equipment inventory list",
+   "frequency": "quarterly",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 3,
+   "quote": "Contractor will submit an updated, complete inventory list on a quarterly baSIS 10 the Contract Monitor",
+   "quote_verified": true,
+   "deadline": "assumed",
+   "ai_notes": [
+    "The due date within the quarter is not stated. 30 days after quarter end was assumed.",
+    "Applies only if equipment is purchased under the contract."
+   ]
+  },
+  {
+   "n": "T14",
+   "title": "Return of equipment at termination",
+   "frequency": "event_driven",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 3,
+   "quote": "Contractor agrees to deliver any such equipment to the Department within 30 days of termination of services.",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": [
+    "Triggered by termination of services."
+   ]
+  },
+  {
+   "n": "T15",
+   "title": "Report of unauthorized use or disclosure of PHI",
+   "frequency": "event_driven",
+   "due_offset_days": 3,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 5,
+   "quote": "Contractor shall, within 3 days of becoming aware of any use or disclosure of PHI. other than as permitted by this contract and Addendum. report such disclosure in writing to the person(s) named in section 14 (Terms of Payment). page 1 of the CF-1.",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": [
+    "The report goes to Ruth Kennedy, Medicaid CCN Project Director.",
+    "Unclear whether '3 days' means calendar or business days."
+   ]
+  },
+  {
+   "n": "T16",
+   "title": "Security incident report",
+   "frequency": "event_driven",
+   "due_offset_days": 3,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 5,
+   "quote": "(C) Report to DHH any security incident of which it becomes aware.",
+   "quote_verified": true,
+   "deadline": "assumed",
+   "ai_notes": [
+    "No deadline is stated. The 3-day PHI disclosure deadline was assumed as a reasonable standard.",
+    "AV-SEC-01 (security assessment report) does not fit an incident notice, so no library rule was assigned."
+   ]
+  },
+  {
+   "n": "T17",
+   "title": "Forward accounting-of-disclosures requests to DHH",
+   "frequency": "event_driven",
+   "due_offset_days": 2,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 5,
+   "quote": "In the evenlthat a request for accounting is made directly to contractor. contractor shalf fo\"vard such request to DHH within two (2) days of such receipt.",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": [
+    "Triggered when an individual's request for an accounting of disclosures is received directly by the contractor."
+   ]
+  },
+  {
+   "n": "T18",
+   "title": "Provide disclosure accounting information to DHH",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 5,
+   "quote": "Contractor shall make available such information in its possession which is required for DHH to provide an accounting of disclosures in accordance with 45 CFR 164.528.",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "No deadline is stated. The timing follows the deadlines in 45 CFR 164.528."
+   ]
+  },
+  {
+   "n": "T19",
+   "title": "Make PHI available to DHH for access and amendment",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 5,
+   "quote": "Contractor shall make PH I available to DHH upon request in accordance with 45 CFR 164.524. Contractor sha ll make PH I available to DHH upon request for amendment and shall incorporate any amendments to PHI in accordance with 45 CFR 164.5 26 .",
+   "quote_verified": false,
+   "deadline": "none",
+   "ai_notes": [
+    "Two clauses (Addendum items 10 and 11) were combined into one entry.",
+    "No deadline is stated beyond the federal rules."
+   ]
+  },
+  {
+   "n": "T20",
+   "title": "Make PHI practices, books and records available to HHS Secretary",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 5,
+   "quote": "Contractor shall make its internal practices. books. and records relating to the use and disclos ure of PHI received from or created or received by contractor on behalf of DHH available to the Secretary of the U. S. DHHS for purposes of determining DHH's compliance with the HIPAA Privacy Rule.",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "The recipient is the federal HHS Secretary, not DHH. Decide whether to track it."
+   ]
+  },
+  {
+   "n": "T21",
+   "title": "Return or destroy PHI at termination or upon request",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 5,
+   "quote": "Contractor agrees that at termination of the contract, or upon request of DHH, whichever occurs first. contractor will return or destroy (a t the option of DHH) all PHI received or created by contractor that contractor still maintains in any form and retain no copies of such information:",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "No specific number of days is stated.",
+    "DHH chooses whether PHI is returned or destroyed."
+   ]
+  },
+  {
+   "n": "T22",
+   "title": "Draft enrollment packet for DHH review",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 9,
+   "quote": "Submit Draft Enrollment Packet (Welcome letter, CCN Comparison Chart, et.a!.)",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "No deadline is stated. Assumed due before enrollment begins on 2011-11-01; check the RFP timeline."
+   ]
+  },
+  {
+   "n": "T23",
+   "title": "Monthly enrollment report",
+   "frequency": "monthly",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": "AV-STAT-01",
+   "page": 9,
+   "quote": "Submit monthly En rollment Report",
+   "quote_verified": true,
+   "deadline": "assumed",
+   "ai_notes": [
+    "The due date is not stated. 30 days after month end was assumed; RFP Sections 5.1.1.3-5.1.1.9 may specify it."
+   ]
+  },
+  {
+   "n": "T24",
+   "title": "Monthly auto-assignment report",
+   "frequency": "monthly",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 9,
+   "quote": "Submit monthly report of number of CCN potential enrollees who do not make a pro-active choice and must be automatically assigned to a CCN",
+   "quote_verified": true,
+   "deadline": "assumed",
+   "ai_notes": [
+    "The due date is not stated. 30 days after month end was assumed; check the RFP."
+   ]
+  },
+  {
+   "n": "T25",
+   "title": "Survey plan for non-choosers (for DHH approval)",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 9,
+   "quote": "Submit survey plan to DHH for approval, for survey of enrollees who fail to pro-actively choose a CCN",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "No deadline is stated. Assumed due before surveying starts in January 2012."
+   ]
+  },
+  {
+   "n": "T26",
+   "title": "Quarterly non-chooser survey report",
+   "frequency": "quarterly",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 8,
+   "quote": "The Contractor sha ll, beginning January 2012 and quarterly thereafter, survey 20% of new CeN eligibles who failed to choose a managed care entity to determine the reason a pro-active selection was not made and su bmit a report to OHH including the name of en rollee, Medicaid 10 #, effective date of CeN enrollment and reaso n given for not pro-actively se lecting a (eN.",
+   "quote_verified": true,
+   "deadline": "assumed",
+   "ai_notes": [
+    "Also listed under Performance Measures as 'Submit to DHH quarterly reports with survey results for en rollees who fail to pro-actively choose a CCN'.",
+    "The report due date is not stated. 30 days after quarter end was assumed."
+   ]
+  },
+  {
+   "n": "T27",
+   "title": "Proposals to change materials or protocols to raise pro-active selection",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 9,
+   "quote": "Submit written proposals for changes to written materials and protocols to increase pro­active se lection pe rce ntage that are submitted by the Contractor to DHH for approval",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "Submitted as needed. No schedule is stated."
+   ]
+  },
+  {
+   "n": "T28",
+   "title": "Corrective action plan if 51% pro-active choice rate not met",
+   "frequency": "event_driven",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 9,
+   "quote": "Submit co rrective action plan if 51% pro-active choice rate is not achieved for the contra ct year.",
+   "quote_verified": true,
+   "deadline": "assumed",
+   "ai_notes": [
+    "Triggered at the end of a contract year if the rate is below 51%.",
+    "The deadline is not stated. 30 days after contract year end was assumed."
+   ]
+  },
+  {
+   "n": "T29",
+   "title": "Draft call center agent training materials",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 9,
+   "quote": "Submit draft t raining materials for telephone agents",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "No deadline is stated. Assumed due before call center go-live (2011-11-01)."
+   ]
+  },
+  {
+   "n": "T30",
+   "title": "Monthly call center reports",
+   "frequency": "monthly",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 9,
+   "quote": "Submit monthly reports",
+   "quote_verified": true,
+   "deadline": "assumed",
+   "ai_notes": [
+    "Listed under 'Enrollee Call Center' Performance Measures. The content is defined in RFP Section 4.4.6, which is not included here.",
+    "These reports may document the 95% answer rate / 2-minute wait standard (possible AV-SLA-01 match), but the text does not say so; no library rule was assigned.",
+    "The due date is not stated. 30 days after month end was assumed."
+   ]
+  },
+  {
+   "n": "T31",
+   "title": "Annual open enrollment methodology for DHH approval",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": "2012-04-01",
+   "payment_linked": false,
+   "library_id": null,
+   "page": 8,
+   "quote": "The Contractor shall design and submit for DHH approval by April 1, 2012, a methodology for conducting required annual Open Enrollment that allows for an even flow of enrollees throughou t the yea r.",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": [
+    "Also appears under Performance Measures as 'Submit written recommendation for Open Enrollment'."
+   ]
+  },
+  {
+   "n": "T32",
+   "title": "Draft open enrollment packet materials",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 9,
+   "quote": "Submit draft materials to be used in open enrollment packets.",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "No deadline is stated. Assumed due before the first open enrollment."
+   ]
+  },
+  {
+   "n": "T33",
+   "title": "Open enrollment statistical reports",
+   "frequency": "monthly",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 10,
+   "quote": "Submit Open Enrollment statistical reports.",
+   "quote_verified": true,
+   "deadline": "assumed",
+   "ai_notes": [
+    "Frequency and deadline are not stated. Monthly, due 30 days after month end, was assumed because open enrollment runs throughout the year; check the RFP."
+   ]
+  },
+  {
+   "n": "T34",
+   "title": "Disenrollment request resolution criteria for DHH approval",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": "2012-01-01",
+   "payment_linked": false,
+   "library_id": null,
+   "page": 8,
+   "quote": "The Contractor shall develop written criteria for Disen rollment Request resolutions that do and do not req uire prior DHH approval and submit to DHH for approval by January 1, 2012.",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": []
+  },
+  {
+   "n": "T35",
+   "title": "Monthly disenrollment report",
+   "frequency": "monthly",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 10,
+   "quote": "Submit monthly Disenrollment Report",
+   "quote_verified": true,
+   "deadline": "assumed",
+   "ai_notes": [
+    "The due date is not stated. 30 days after month end was assumed."
+   ]
+  },
+  {
+   "n": "T36",
+   "title": "Report of members auto-disenrolled due to contractor untimeliness",
+   "frequency": "monthly",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 10,
+   "quote": "Submit report with the number of members who are automatically disenrolled from the eeN because the Contractor fails to act timely on the request for disenrollment",
+   "quote_verified": true,
+   "deadline": "assumed",
+   "ai_notes": [
+    "Frequency is not stated. Monthly, due 30 days after month end, was assumed."
+   ]
+  },
+  {
+   "n": "T37",
+   "title": "Submit disenrollment request forms",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 10,
+   "quote": "Submit Disenrollment Request Forms",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "Unclear whether this means draft forms for DHH approval (one-time) or completed forms per request; clarify with DHH."
+   ]
+  },
+  {
+   "n": "T38",
+   "title": "Script and plan for 24/7 access verification calls",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 10,
+   "quote": "Submit script and draft plan for placing monthly calls to PCPs to verify availability of 24/7 access to clinician within 30 minutes.",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "No deadline is stated. Assumed due before monthly calls begin in January 2012."
+   ]
+  },
+  {
+   "n": "T39",
+   "title": "Quarterly 24/7 access verification call report",
+   "frequency": "quarterly",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 8,
+   "quote": "The Contractor shall submit a quarterly report beginning May 2012 that details findings for the previous three (3) months and an annual summation report for each CCN beginning in January 2013.",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": [
+    "First report is due May 2012, covering Jan-Mar 2012. This suggests the report is due in the month after the quarter; 30-day offset assumed.",
+    "The report covers CCN (health plan) performance, not the contractor's own service levels, so no library rule was assigned."
+   ]
+  },
+  {
+   "n": "T40",
+   "title": "Required reports per RFP Sections 5.1.1.3-5.1.1.9",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 8,
+   "quote": "The Contractor shall provide timely and accurate reports to DHH in formats and time frames as specified in the RFP. For specifics see Section § 5.1.1.3 -5.1.1.9.",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "The RFP (Exhibit F) is not included. Specific reports, frequencies and deadlines must be pulled from RFP Sections 5.1.1.3-5.1.1.9 and Section 9 (systems deliverables).",
+    "The contractor's Technical Proposal deliverables are also incorporated but not listed here."
+   ]
+  },
+  {
+   "n": "T41",
+   "title": "Draft technical reports for DHH review and approval",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 11,
+   "quote": "Submit draft technica l reports for DHH review and approval",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "No deadline is stated. Assumed due before the first reporting period."
+   ]
+  },
+  {
+   "n": "T42",
+   "title": "Completed checklist of required reports",
+   "frequency": "monthly",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 11,
+   "quote": "Submit completed checklist of required reports",
+   "quote_verified": true,
+   "deadline": "assumed",
+   "ai_notes": [
+    "Frequency is not stated. Monthly was assumed to match the monthly reporting cycle; confirm with DHH."
+   ]
+  },
+  {
+   "n": "T43",
+   "title": "Justified-complaint criteria and severity classification",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": "2011-10-01",
+   "payment_linked": false,
+   "library_id": null,
+   "page": 9,
+   "quote": "The Contractor shall propose written criteria to OHH for what co nstitutes a justified co mplaint and a cla ssifica tion system for leve l of severity of complaints by October 1, 2011.",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": [
+    "The due date falls before the contract effective date (2011-11-01). Confirm whether it was met or waived."
+   ]
+  },
+  {
+   "n": "T44",
+   "title": "Complaint tracking template for DHH approval",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 11,
+   "quote": "Submit to OHH for approval the template for complaint tracking",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "No deadline is stated. Assumed due before the tracking system goes live on 2011-11-01."
+   ]
+  },
+  {
+   "n": "T45",
+   "title": "Web-based Master Complaint Tracking System go-live",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": "2011-11-01",
+   "payment_linked": false,
+   "library_id": null,
+   "page": 9,
+   "quote": "By November, 1, 2011, the Contractor will developm ent and implement a web-based Master Member and Provider Complaint Tracking System for the Medicaid Coordinated Care Sect ion (MCCS) which can be utilized via secure access by DH H staff and/or and other parties designated by DHH such as the (eN Consumer Ombudsman by November I, 2011.",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": [
+    "The deliverable is system access for DHH, not a document."
+   ]
+  },
+  {
+   "n": "T46",
+   "title": "Monthly Master Complaint Tracking Report",
+   "frequency": "monthly",
+   "due_offset_days": 30,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 9,
+   "quote": "Th e Contractor shall provider a monthly Master Complaint Track ing Report to DHH begi nning December 2011 for activity in November 2011.",
+   "quote_verified": true,
+   "deadline": "assumed",
+   "ai_notes": [
+    "Due in the month after activity; the exact day is not stated, so 30 days was assumed.",
+    "MC-GA-01 applies only to managed care, so no library rule was assigned."
+   ]
+  },
+  {
+   "n": "T47",
+   "title": "CCN enrollment website go-live",
+   "frequency": "one_time",
+   "due_offset_days": 0,
+   "fixed_due_date": "2011-11-01",
+   "payment_linked": false,
+   "library_id": null,
+   "page": 9,
+   "quote": "The Contractor shall develop, implement by November 1, 2011, and provide ongoing ma intenance for the official website for the louisiana Medicaid CCN Program.",
+   "quote_verified": true,
+   "deadline": "stated",
+   "ai_notes": [
+    "Specifics are in the RFP, which is not included."
+   ]
+  },
+  {
+   "n": "T48",
+   "title": "Website screenshots for DHH approval",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 11,
+   "quote": "Submit website screenshots to OHH for approval",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "No timing is stated. Assumed due before go-live and whenever pages change."
+   ]
+  },
+  {
+   "n": "T49",
+   "title": "Member materials for DHH approval",
+   "frequency": "event_driven",
+   "due_offset_days": 0,
+   "fixed_due_date": null,
+   "payment_linked": false,
+   "library_id": null,
+   "page": 11,
+   "quote": "Submit to DHH for approval all member materials",
+   "quote_verified": true,
+   "deadline": "none",
+   "ai_notes": [
+    "Submitted before use of any new or revised member material. No lead time is stated; check the RFP."
+   ]
+  }
+ ]
+}

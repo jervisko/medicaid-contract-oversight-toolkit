@@ -1,0 +1,49 @@
+{% extends "base.html" %}{% block title %}Real contract · {% endblock %}{% block body %}
+{% set c = d.contract %}{% set r = d.review %}
+<h1>A real contract, read by the AI</h1>
+<p class="lead">Everything else in this demo uses invented contracts. This page uses a real one: an executed Louisiana Medicaid contract that the state has published online. The AI contract reader read it, and each result was then checked by hand against the contract text.</p>
+
+<div class="card">
+<h3>{{ c.vendor }}</h3>
+<p class="small" style="margin:4px 0">{{ c.agency }} · contract {{ c.contract_id }}</p>
+<p class="small" style="margin:4px 0">{{ c.purpose }}</p>
+<p class="small" style="margin:4px 0">{{ start.strftime('%B %-d, %Y') }} to {{ end.strftime('%B %-d, %Y') }} · maximum {{ c.max_value|money }} · {{ c.pages }} scanned pages</p>
+<p class="small" style="margin:8px 0 0"><a href="{{ d.source_url }}" target="_blank" rel="noopener">Open the contract on the Louisiana Department of Health website ↗</a></p>
+</div>
+
+<h2>How well the AI read it</h2>
+<div class="grid">
+<div class="card"><div class="big">{{ r.real_obligations }} of {{ d.terms|length }}</div><p class="small" style="margin:4px 0 0">requirements it found are real obligations in the contract. None were made up.</p></div>
+<div class="card"><div class="big">{{ r.quotes_exact }} of {{ d.terms|length }}</div><p class="small" style="margin:4px 0 0">quotes match the contract word for word. The other joins two neighbouring clauses, and the tool flagged it itself.</p></div>
+<div class="card"><div class="big">{{ r.stated_deadlines_correct }} of {{ r.stated_deadlines }}</div><p class="small" style="margin:4px 0 0">deadlines that the contract states were read correctly. Where it states none, the AI's guess is labelled for review.</p></div>
+</div>
+<details class="card"><summary><b>What it missed ({{ r.missed|length }} obligations)</b></summary>
+<p class="small">Most are ongoing service standards rather than documents to send in. This toolkit tracks documents that are due, not service levels yet.</p>
+<ul class="small">{% for m in r.missed %}<li>{{ m }}</li>{% endfor %}</ul></details>
+
+<h2 id="requirements">The {{ d.terms|length }} requirements it proposed</h2>
+<p class="small muted" style="margin-top:-6px">In real use, each of these waits for a person to approve it, like step 1 of this demo. Click a row's quote to see the contract wording.</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>Requirement</th><th>How often</th><th>Deadline</th><th>Page</th></tr></thead><tbody>
+{% for t in d.terms %}<tr>
+<td class="small muted">{{ loop.index }}</td>
+<td>{{ t.title }}{% if t.payment_linked %} <span class="pill">tied to payment</span>{% endif %}
+<details class="small"><summary class="muted">Contract wording{% if not t.quote_verified %} <span class="pill proposed">not word for word</span>{% endif %}</summary><blockquote>{{ t.quote }}</blockquote>
+{% for n in t.ai_notes %}<p class="muted" style="margin:2px 0">AI note: {{ n }}</p>{% endfor %}</details></td>
+<td class="small">{{ 'When triggered' if t.frequency == 'event_driven' else FREQ[t.frequency] }}</td>
+<td class="small">{% if t.deadline == 'stated' %}<span class="pill accepted">In contract</span><br>{% elif t.deadline == 'assumed' %}<span class="pill proposed">AI guess, check</span><br>{% else %}<span class="pill">None stated</span><br>{% endif %}
+{{ t.due_label }}</td>
+<td class="small">{{ t.page }}</td></tr>{% endfor %}
+</tbody></table></div>
+
+<h2 id="checks">Simulated: checking invoices against this contract</h2>
+<p class="lead" style="margin-top:-4px">Real invoices are not public, so the invoices below are <b>invented</b>. The contract terms they are checked against are real, and the checks are the same ones the rest of the demo uses.</p>
+{% for s in sims %}{% set inv = s.invoice %}
+<div class="card">
+<h3>{{ s.title }}</h3>
+<p class="small muted" style="margin:2px 0 8px">Simulated invoice {{ inv.invoice_number }} · {{ period_label(inv.period_start, inv.period_end) }} · received {{ inv.received_on.strftime('%b %-d, %Y') }} · {% for l in inv.lines %}{{ l.service_code }} {{ '{:,.0f}'.format(l.quantity) }} members × {{ l.unit_rate|money }}{{ ', ' if not loop.last }}{% endfor %} = {{ inv.total|money }}</p>
+<p class="small" style="margin:0 0 10px">{{ s.why }}</p>
+<p style="margin:0 0 8px"><span class="stamp {{ s.outcome }}">{{ {'HOLD':'STOPPED','REVIEW':'LOOK FIRST','CLEAR':'PASSED'}[s.outcome] }}</span></p>
+{% for f, plain in s.findings %}<div class="finding"><span class="sev {{ f.severity }}">{{ 'Blocks payment' if f.severity=='error' else 'Warning' }}</span><div><b>{{ plain }}</b><div class="small muted">{{ f.message }}</div></div></div>{% endfor %}
+</div>{% endfor %}
+<p class="small muted">The per-member prices above are placeholders. The real price is in the contract's Attachment 3 and the RFP, which are not in the posted document; in real use, staff would enter it before payments are checked.</p>
+{% endblock %}

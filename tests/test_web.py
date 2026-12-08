@@ -107,3 +107,14 @@ def test_log_overdue_report(client):
     r = c.post("/reports/log", data={"deliverable_id": did, "ev_report": "on"}, follow_redirects=True)
     assert "Report logged" in r.get_data(as_text=True)
     assert 'action="/reports/WEB-S-1/review"' in page(c, "/reports")
+
+
+def test_real_contract_page(client):
+    html = page(client, "/real-contract")
+    assert "MAXIMUS Health Services" in html and "11,888,545" in html
+    assert html.count("Contract wording") == 49
+    assert "real, publicly posted contract" in html and "invoices checked against it are simulated" in html
+    # the simulated invoices go through the real checks: unpriced service, out of term, over the maximum
+    assert html.count("STOPPED") == 3
+    assert "outside the contract term" in html and "exceed the contract maximum" in html
+    assert "per-member rate is not in this contract document" in html

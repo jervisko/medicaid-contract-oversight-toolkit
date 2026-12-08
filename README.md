@@ -8,7 +8,7 @@
 
 A working prototype that checks what a vendor delivered and billed against what its contract requires, before a state agency releases payment. Staff make every final decision. The software flags problems and keeps a tamper-evident record.
 
-> **Demonstration only.** All agencies, vendors, contracts and amounts in this repository are fictional. This is an independent prototype, not affiliated with or endorsed by any government agency.
+> **Demonstration only.** All agencies, vendors, contracts and amounts in this repository are fictional, except one publicly posted Louisiana Medicaid contract used to test the AI contract reader (`sample_data/real_contracts/`). This is an independent prototype, not affiliated with or endorsed by any government agency.
 
 ## The problem
 
@@ -28,7 +28,7 @@ The toolkit links three records most agencies keep in separate places: the **con
 ## What works today (Phase 1 prototype)
 
 - Contract reading for consistently formatted contracts
-- AI-assisted reading of free-form contracts (.txt or .pdf) with Claude: every proposed requirement quotes its source sentence, citations come only from the verified rule library, and a person approves everything (built and tested with simulated answers; not yet run on real contracts)
+- AI-assisted reading of free-form contracts (.txt or .pdf) with Claude: every proposed requirement quotes its source sentence, citations come only from the verified rule library, and a person approves everything (tested on a real, publicly posted Louisiana Medicaid contract: 49 of 49 proposed requirements were real obligations, 48 of 49 quotes matched word for word, and 14 of 14 stated deadlines were read correctly; it missed about 8 service-level standards)
 - Approval workflow and deliverable schedule
 - A "try it yourself" web app: anyone can click through the whole workflow on their own private copy of the sample data (see `docs/DEPLOY.md` to put it online)
 - Automated pre-payment checks, configurable per agency
@@ -36,7 +36,7 @@ The toolkit links three records most agencies keep in separate places: the **con
 - Leadership dashboard and spreadsheet exports
 - Rule library of reusable Medicaid contract obligation templates
 
-**Not yet:** testing the AI-assisted reader on real public contracts, importing an agency's existing spreadsheets, and use with real agency data or a live pilot.
+**Not yet:** tracking service-level standards (such as call answer times), testing the AI-assisted reader on more real contracts, importing an agency's existing spreadsheets, and use with real agency data or a live pilot.
 
 ## Repository contents
 
@@ -45,7 +45,7 @@ The toolkit links three records most agencies keep in separate places: the **con
 - `oversight/`: the Python toolkit (contract reading, including AI-assisted reading in `ai_extract.py`, scheduling, pre-payment checks, audit trail, dashboard)
 - `oversight/rules/library.yaml`: the Medicaid obligation rule library
 - `config/agency_policy.yaml`: per-agency settings for which checks block payment and which only warn
-- `sample_data/`: fictional sample contracts and the demo scenario
+- `sample_data/`: fictional sample contracts and the demo scenario; `real_contracts/` holds the AI reader's results on a real public contract, checked by hand
 - `tests/`: automated tests
 - `showcase/`: builds `index.html` and `dashboard.html` from a fresh demo run
 - `docs/DEVELOPMENT.md`: developer notes and module overview

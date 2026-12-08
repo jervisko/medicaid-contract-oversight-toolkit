@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the Medicaid Contract Oversight Toolkit. All data in the repository is fictional.
+All notable changes to the Medicaid Contract Oversight Toolkit. All data in the repository is fictional, except one publicly posted state contract used to test the AI reader.
 
 ## Unreleased
 
@@ -20,8 +20,19 @@ All notable changes to the Medicaid Contract Oversight Toolkit. All data in the 
   the same service layer, rules and audit trail as the command-line toolkit. Hosting files:
   `Dockerfile`, `render.yaml`; guide: `docs/DEPLOY.md`.
 
+- **Real-contract test of the AI reader**: run on Louisiana's executed 2011–2014 Medicaid enrollment
+  broker contract with MAXIMUS (18 scanned pages, publicly posted by the state) and checked by hand.
+  49 of 49 proposed requirements were real obligations, 48 of 49 quotes matched word for word, and
+  14 of 14 stated deadlines were read correctly; about 8 service-level standards were missed. Results
+  are in `sample_data/real_contracts/` and on the web app's new "Real contract" page, which also runs
+  three simulated invoices through the pre-payment checks against that contract.
+
+### Fixed
+- Quote check no longer gives false alarms on scanned PDFs (stray spaces and soft hyphens).
+- Legal citations such as "438.242(c)" no longer display as "438.242©" (font ligature).
+
 ### Known limitations
-- AI-assisted reading: tested with simulated model answers only; not yet run on real contracts.
+- AI-assisted reading: tested on one real contract so far; it does not yet capture service-level standards.
 - Web app: hosted on a free Render instance at https://medicaid-oversight-demo.onrender.com, which sleeps when idle (first load can take up to a minute); visitor data is fictional and kept for 24 hours.
 
 ## v0.2.0 (2026-12-08)
