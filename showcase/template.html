@@ -84,6 +84,7 @@ footer{border-top:1px solid var(--rule)}
 <body>
 <section class="band"><div class="wrap">
 <h1>Medicaid Contract Oversight Toolkit</h1>
+<p class="sub-framework" style="margin:-4px 0 10px;font-weight:600;opacity:.75">Prototype of the State Medicaid Contract Oversight &amp; Data Validation Framework</p>
 <p class="lead">A working prototype that checks what a vendor delivered and billed against what its contract requires, before a state agency releases payment. Staff make every final decision; the software flags problems and keeps a tamper-evident record.</p>
 <div class="status"><span><b>Working prototype</b>, version 0.1</span><span>Phase 1 of 4: Build</span><span>Results below come from a real run on <b>fictional</b> sample contracts</span></div>
 <div class="hero">
@@ -180,7 +181,7 @@ $("kMoney").innerHTML=[["Reviewed",S.reviewed],["Approved",S.approved],["On hold
 const DEC={approve:"Paid",hold:"On hold",reject:"Rejected"};
 $("ledger").innerHTML=D.invoices.map(i=>{
  const why=i.reasons.length?"First check found: "+i.reasons.join("; ").toLowerCase()+"."+(i.checks>1?" Re-checked after the vendor fixed it.":""):"Matched the contract.";
- return `<div class="row"><div><div class="who">${esc(i.vendor)}</div><div class="det">Invoice ${esc(i.number)} · ${esc(i.month)}</div></div><span class="stamp ${i.first}">${i.first==="HOLD"?"STOPPED":i.first==="REVIEW"?"REVIEW":"PASSED"}</span><div><div class="amt">${usd(i.amount)}</div><div style="text-align:right"><span class="pill ${esc(i.decision||"")}">${DEC[i.decision]||"Pending"}</span></div></div><div class="why">${esc(why)}</div></div>`}).join("");
+ return `<div class="row"><div><div class="who">${esc(i.vendor)}</div><div class="det">Invoice ${esc(i.number)}${(i.decision==='reject' && D.invoices.filter(x=>x.number===i.number).length>1) ? ' (duplicate resubmission)' : ''} · ${esc(i.month)}</div></div><span class="stamp ${i.first}">${i.first==="HOLD"?"STOPPED":i.first==="REVIEW"?"REVIEW":"PASSED"}</span><div><div class="amt">${usd(i.amount)}</div><div style="text-align:right"><span class="pill ${esc(i.decision||"")}">${DEC[i.decision]||"Pending"}</span></div></div><div class="why">${esc(why)}</div></div>`}).join("");
 $("facts").innerHTML=[[S.templates,"obligation templates in the rule library"],[S.federal,"tied to federal managed care rules"],[13,"automated pre-payment checks"],[S.terms,"requirements approved from 2 sample contracts"],[S.deliverables,"scheduled deliverables tracked"],[S.audit,"logged actions, chain "+(S.audit_ok?"verified":"BROKEN")],[S.tests,"automated tests passing"]].map(([v,l])=>`<div class="fact"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
 const F={monthly:"Monthly",quarterly:"Quarterly",annual:"Annual",one_time:"Once",event_driven:"When something changes"};
 $("lib").innerHTML=D.library.map(t=>`<tr><td>${esc(t.title)}</td><td>${esc(t.kind)}</td><td>${esc(t.citation||t.source)}</td><td>${F[t.freq]}</td><td>${t.pay?"Usually":"No"}</td></tr>`).join("");

@@ -145,7 +145,7 @@ def render(store: Store, as_of: date) -> str:
         tag = _b("Blocks payment", "red") if t.payment_linked else _b("Overdue", "amber")
         actions.append((0 if t.payment_linked else 1, tag,
                         f"<b>{escape(vendor(d.contract_id))}</b> has not sent the <b>{escape(t.title.lower())}</b> "
-                        f"for {escape(_period(d))}. It was due {d.due_date:%B %d} — {days} days ago.",
+                        f"for {escape(_period(d))}. It was due {d.due_date:%B %d} — {days} day{'' if days == 1 else 's'} ago.",
                         t.owner))
     for d in deliverables:
         if status[d.deliverable_id] in ("under_review", "rejected"):
@@ -189,7 +189,10 @@ def render(store: Store, as_of: date) -> str:
             why += f'<div class="muted">Reviewer note: {escape(dec.reason)}</div>'
         if dec and dec.override:
             why += '<div class="muted"><b>Approved despite problems (override).</b></div>'
-        pay_rows.append([f"{escape(vendor(inv.contract_id))}<div class='muted'>Invoice {escape(inv.invoice_number)}</div>",
+        dup = (dec is not None and dec.decision == "reject"
+               and sum(o.invoice_number == inv.invoice_number and o.contract_id == inv.contract_id for o in invoices) > 1)
+        label = f"Invoice {escape(inv.invoice_number)}" + (" (duplicate resubmission)" if dup else "")
+        pay_rows.append([f"{escape(vendor(inv.contract_id))}<div class='muted'>{label}</div>",
                          f"{inv.period_start:%B %Y}", _money(inv.total), check, decision, why])
 
     # ---- vendor reports -------------------------------------------------------------
@@ -221,7 +224,7 @@ def render(store: Store, as_of: date) -> str:
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contract Oversight Dashboard</title><style>{CSS}</style></head><body>
-<header><h1>Contract Oversight Dashboard</h1>
+<header><h1>Contract Oversight Dashboard</h1><p style="margin:4px 0 0;font-size:.9em;opacity:.8">Prototype of the State Medicaid Contract Oversight &amp; Data Validation Framework</p>
 <p>{escape(", ".join(agencies))} · {len(contracts)} vendor contracts · status as of {as_of:%B %d, %Y}</p></header><main>
 <div class="note">Demonstration only. All agencies, vendors, contracts and amounts on this page are fictional.</div>
 <div class="help"><b>How to read this page.</b> Before any vendor is paid, the system checks two things:
